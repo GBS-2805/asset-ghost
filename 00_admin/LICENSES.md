@@ -1,6 +1,6 @@
 # License Log
 
-One line per asset. No license line = the file does not belong in the vault.
+One line per asset. No licence line = the file does not belong in the vault.
 
 ```
 - name — path — source — license — date
