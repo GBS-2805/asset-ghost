@@ -12,12 +12,7 @@ Thumbs.db
 !50_blender/addons/README.md
 !50_blender/addons/.gitkeep
 
-# HDRIs are too heavy for git; SOURCES.md is the record
+# Environment maps are too heavy for git; SOURCES.md is the record.
+# Only the maps themselves are skipped — everything else in hdri/ syncs.
 *.exr
 *.hdr
-50_blender/hdri/*
-!50_blender/hdri/.gitkeep
-
-# NEVER commit tokens/keys/licence files (see 80_private/README.md)
-80_private/*
-!80_private/README.md

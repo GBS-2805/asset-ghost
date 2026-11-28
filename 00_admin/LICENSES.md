@@ -1,6 +1,6 @@
 # License Log
 
-One line per asset. No licence line = the file does not belong in the vault.
+One line per asset. No license line = the file does not belong in the vault.
 
 ```
 - name — path — source — license — date
@@ -19,6 +19,19 @@ One line per asset. No licence line = the file does not belong in the vault.
 - A licence that cannot be named is a licence that was not found. Delete the file; do not guess. "Probably free" is not a licence.
 - The trail matters more than the tidiness: when a file leaves, strike the line out rather than deleting it.
 
+## Export
+
+`00_admin/licences.json` is generated from this file — never edit it by hand:
+
+```
+node 00_admin/export-licences.mjs          # rewrite the JSON
+node 00_admin/export-licences.mjs --check  # exit 1 if it is stale
+```
+
+The exporter reads entries below the `---` rule, so new lines go under it.
+A struck-through line stays in the export as `retired: true`.
+
 ---
+
 
 - _example: inter_sans_ofl.woff2 — 10_fonts/sans/inter_sans_ofl.woff2 — https://github.com/rsms/inter — SIL OFL 1.1 — 2026-11-28_
