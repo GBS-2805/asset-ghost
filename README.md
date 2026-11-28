@@ -47,7 +47,7 @@ Single source of truth for design assets across four apps:
 - [ ] Blender: new materials/models marked as assets + cataloged
 - [ ] Figma: new kits/components published to team library, local copies deleted
 - [ ] **monthly:** paste `00_admin/LICENSES.md` onto github.com, plus the other two admin docs if they changed — the off-site copy; the how is in `00_admin/SYNC.md`
-- [ ] **yearly:** restore drill — pull one file back from `.stversions`, copy one file off the backup drive, and read `00_admin/LICENSES.md` from GitHub rather than from the folder. Whatever fails is the layer to fix.
+- [ ] **yearly:** restore drill — pull one file back from `.stversions`, copy one file off the backup drive, and read `00_admin/LICENSES.md` from GitHub rather than from the folder. Whatever fails is the layer to fix; the steps are in `00_admin/SYNC.md`, **The yearly restore drill**.
 
 ## Blender wiring (once)
 

@@ -164,6 +164,35 @@ and this one cannot.
 
 `80_private/` splits off layer 2 and is covered in `80_private/README.md`.
 
+**Test it once a year.** An untested backup is a belief, and a failure found
+while the machines still work is cheaper than the same failure on the day a
+laptop dies. The trigger is the **yearly** line in the checklist in `README.md`;
+the steps are here.
+
+### The yearly restore drill
+
+1. **Versioning — restore a deletion.** On the desktop, copy any shelf file to a
+test name in the same folder (for example `10_fonts/sans/_restore-test.woff2`),
+let both machines reach **Up to Date**, then delete it. Open the folder's
+**Versions** view, find that file, restore it. If it comes back, layer 1 works.
+Delete the test file when you are done.
+2. **The drive — open something from it.** Plug in the backup drive on a machine
+that is not the vault, open the vault copy on it, and open one real file from a
+shelf: a `.woff2`, a `.blend`, an image. If it opens, the copy is real. Check
+the date of the newest file there too — a drive whose last file is months old is
+not receiving anything.
+3. **The ledger — read it off-site.** On a device that is not the vault (a phone
+is fine), open
+`https://github.com/GBS-2805/asset-ghost/blob/main/00_admin/LICENSES.md` and
+compare the last few lines with the copy in the folder. More than a month behind
+means the monthly tick is being skipped.
+4. **Write it down.** Add a row to the log below. Whatever failed is the layer to
+fix before the year turns over again.
+
+| Date | Versioning | Drive | Ledger | Fixed afterwards |
+|---|---|---|---|---|
+| _not yet run_ | | | | |
+
 ## What the GitHub repo is for
 
 Three jobs: the starting layout (the ZIP), the online store page, and the monthly
