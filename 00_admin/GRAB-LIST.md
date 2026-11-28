@@ -1,6 +1,7 @@
 # 📦 GRAB-LIST — one-click downloads from GitHub
 
 > Appendix to the [store page](https://gbs-2805.github.io/asset-ghost/) — exact downloads with sizes, for when you already know what you want. Not sure which list you want? That link is the way back.
+
 **How to download:** click a **⬇ one-click** link below (or on any repo page: green `<> Code` ▾ → **Download ZIP**). No git, no account needed.
 
 ## How to read the marks
