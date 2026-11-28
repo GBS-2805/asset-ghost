@@ -59,8 +59,8 @@ Do this on the desktop **and** the laptop, in this order.
    ```
    node 00_admin/sync-check.mjs --check
    ```
-   `ok: git and Syncthing carry disjoint sets` is the line you want. Anything
-   under `FAIL` means a file is carried by both carriers.
+   `ok: Syncthing ignores every kind git tracks` is the line you want. A
+   `FAIL` means a tracked file would be carried by Syncthing too.
 
 6. **Prove it moves.** Drop a test file in `01_inbox/` on the desktop. It should
    appear on the laptop within seconds, and `git status` should stay clean on
@@ -92,7 +92,7 @@ so it can never be committed. Open both, keep the right one, delete the other.
 Check, in order: Syncthing shows the folder as *Up to Date*; the path in the
 folder settings points at that machine's own clone; `80_private/` has not been
 sent to a third device. Then run `node 00_admin/sync-check.mjs` and look at the
-`synced` table — a shelf with 0 files is genuinely empty, not failing.
+`syncthing:` line — 0 asset files means the shelf is genuinely empty, not failing.
 
 ## What deliberately does not travel
 

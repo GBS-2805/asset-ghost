@@ -1,126 +1,59 @@
 #!/usr/bin/env node
-// sync-check.mjs — verify the split between git and Syncthing in the vault.
+// sync-check.mjs — one invariant: Syncthing must never carry a file git tracks.
 //
-// git carries docs and structure. Syncthing carries the asset files. A file
-// carried by both can fight (a stale copy overwrites a fresh one, git then
-// shows a phantom edit). A file carried by neither silently never reaches the
-// other machine. This script finds both cases.
+// This does NOT emulate Syncthing's pattern matching. A home-made matcher that
+// is slightly wrong reports "ok" while a doc is really being synced, which is
+// worse than no check. Instead it trusts a closed vocabulary: every tracked
+// file must be a kind git is meant to ship here, and the exact .stignore line
+// that shields that kind must be present. An unknown kind fails, so a newly
+// tracked binary cannot slip through unnoticed.
 //
-// Node only, no dependencies. Rules live in .stignore at the vault root.
+//   node 00_admin/sync-check.mjs            report
+//   node 00_admin/sync-check.mjs --check    exit 1 if the invariant is broken
 //
-//   node 00_admin/sync-check.mjs            report payload per shelf
-//   node 00_admin/sync-check.mjs --check    exit 1 if the split is broken
-//   node 00_admin/sync-check.mjs --root DIR check a different folder
-//
-// Exit: 0 ok, 1 split broken (--check only), 2 usage or missing input.
+// Exit: 0 ok, 1 broken (--check only), 2 usage or missing input.
+// Keep KINDS and .stignore in step — the strings are compared literally.
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const JUNK = new Set([".DS_Store", "Thumbs.db", "desktop.ini"]);
 const NEVER_WALK = new Set([".git", ".stversions", ".stfolder", "node_modules"]);
+
+// [name, test, the exact .stignore line that keeps it out of Syncthing, or null
+// when Syncthing never syncs that path in the first place]
+const KINDS = [
+  // Syncthing exempts its own ignore file, so it needs no line here.
+  ["stignore", (p) => p === ".stignore", null],
+  ["markdown", (p) => p.endsWith(".md"), "*.md"],
+  ["gitkeep", (p) => path.posix.basename(p) === ".gitkeep", ".gitkeep"],
+  ["gitignore", (p) => p === ".gitignore", "/.gitignore"],
+  ["store page", (p) => p === "index.html", "/index.html"],
+  ["admin", (p) => p.startsWith("00_admin/"), "/00_admin"],
+  ["tools", (p) => p.startsWith("tools/"), "/tools"],
+];
 
 function die(msg) {
   console.error(`sync-check: ${msg}`);
   process.exit(2);
 }
 
-function parseArgs(argv) {
-  const opts = { check: false, root: path.resolve(HERE, "..") };
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (a === "--check") opts.check = true;
-    else if (a === "--root") opts.root = path.resolve(argv[++i] || die("--root needs a path"));
-    else if (a === "-h" || a === "--help") {
-      console.log("usage: node 00_admin/sync-check.mjs [--check] [--root DIR]");
-      process.exit(0);
-    } else die(`unknown argument ${a} (try --help)`);
-  }
-  return opts;
-}
-
-function parseStignore(text) {
-  const rules = [];
-  for (const raw of text.split(/\r?\n/)) {
-    const line = raw.trim();
-    if (!line || line.startsWith("//")) continue;
-    if (line.startsWith("#include")) {
-      console.warn(`sync-check: ignoring unsupported #include line: ${line}`);
-      continue;
-    }
-    if (line.startsWith("#")) continue;
-    const negated = line.startsWith("!");
-    rules.push({ pattern: negated ? line.slice(1) : line, negated });
-  }
-  return rules;
-}
-
-// Syncthing semantics: `*` stops at a separator, `**` crosses it, a leading
-// `/` anchors to the folder root, a bare name matches at any depth, and a
-// pattern that hits a directory covers everything inside it.
-function globToRegex(pattern) {
-  let pat = pattern.replace(/^\(\?[a-z]+\)/i, "");
-  pat = pat.replace(/\/+$/, "");
-  const anchored = pat.startsWith("/");
-  if (anchored) pat = pat.slice(1);
-
-  let body = "";
-  for (let i = 0; i < pat.length; i++) {
-    const c = pat[i];
-    if (c === "*" && pat[i + 1] === "*") {
-      body += ".*";
-      i++;
-    } else if (c === "*") body += "[^/]*";
-    else if (c === "?") body += "[^/]";
-    else body += c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-
-  return new RegExp(`${anchored ? "^" : "(?:^|.*/)"}${body}(?:/.*)?$`);
-}
-
-function makeIsIgnored(rules) {
-  const compiled = rules.map((r) => ({ ...r, re: globToRegex(r.pattern) }));
-  return (rel) => {
-    const p = rel.split(path.sep).join("/");
-    for (const r of compiled) if (r.re.test(p)) return !r.negated;
-    return false;
-  };
-}
-
-function gitList(cwd, args) {
-  try {
-    return execFileSync("git", args, { cwd, encoding: "utf8" })
-      .split("\0")
-      .filter(Boolean);
-  } catch (err) {
-    if (err.code === "ENOENT") die("git not found on PATH");
-    die(`git ${args.join(" ")} failed (is this a git clone?)`);
-  }
-}
-
-function walk(root, rel = "", out = []) {
+function walk(dir, rel = "", out = []) {
   let entries;
   try {
-    entries = fs.readdirSync(path.join(root, rel), { withFileTypes: true });
+    entries = fs.readdirSync(path.join(dir, rel), { withFileTypes: true });
   } catch {
     return out;
   }
   for (const entry of entries) {
     const childRel = rel ? path.join(rel, entry.name) : entry.name;
     if (entry.isDirectory()) {
-      if (NEVER_WALK.has(entry.name)) continue;
-      walk(root, childRel, out);
+      if (!NEVER_WALK.has(entry.name)) walk(dir, childRel, out);
     } else if (entry.isFile()) {
-      let size = 0;
-      try {
-        size = fs.statSync(path.join(root, childRel)).size;
-      } catch {
-        /* vanished mid-walk */
-      }
-      out.push({ rel: childRel, size });
+      out.push(childRel);
     }
   }
   return out;
@@ -133,81 +66,76 @@ function human(bytes) {
 }
 
 function main() {
-  const opts = parseArgs(process.argv.slice(2));
-  const root = opts.root;
-  const ignorePath = path.join(root, ".stignore");
+  const check = process.argv.slice(2).includes("--check");
+  for (const arg of process.argv.slice(2)) {
+    if (arg !== "--check") die(`unknown argument ${arg} (try --check)`);
+  }
 
-  if (!fs.existsSync(ignorePath)) die(`no .stignore in ${root}`);
-  const rules = parseStignore(fs.readFileSync(ignorePath, "utf8"));
-  if (rules.length === 0) die(".stignore has no patterns");
-  const isIgnored = makeIsIgnored(rules);
-
-  const tracked = gitList(root, ["ls-files", "-z"]);
-  const trackedSet = new Set(tracked);
-  const gitignored = new Set(
-    gitList(root, ["ls-files", "-z", "--others", "--ignored", "--exclude-standard"]),
+  const ignorePath = path.join(ROOT, ".stignore");
+  if (!fs.existsSync(ignorePath)) die(`no .stignore in ${ROOT}`);
+  const patterns = new Set(
+    fs
+      .readFileSync(ignorePath, "utf8")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("//")),
   );
 
-  const problems = { both: [], neither: [], unstored: [] };
-  const payload = new Map();
-  let payloadFiles = 0;
-  let payloadBytes = 0;
+  let tracked;
+  try {
+    tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" })
+      .split("\0")
+      .filter(Boolean);
+  } catch {
+    die(`${ROOT} is not a git clone`);
+  }
 
-  for (const file of walk(root)) {
-    const inGit = trackedSet.has(file.rel);
-    const inSync = !isIgnored(file.rel);
-    const parts = file.rel.split(path.sep);
-    const name = parts[parts.length - 1];
-    const junk = JUNK.has(name) || /\.sync-conflict-/.test(name);
+  const problems = [];
+  const counts = new Map(); // kind name -> files
+  const needed = new Map(); // pattern -> kind name
 
-    if (inGit && inSync) {
-      problems.both.push(file.rel);
+  for (const file of tracked) {
+    const kind = KINDS.find(([, test]) => test(file));
+    if (!kind) {
+      problems.push(`git tracks ${file}, and no .stignore rule covers that kind`);
       continue;
     }
-    if (inGit) continue; // git only, as designed
+    const [name, , pattern] = kind;
+    counts.set(name, (counts.get(name) || 0) + 1);
+    if (pattern) needed.set(pattern, name);
+  }
 
-    if (!inSync) {
-      if (junk) continue;
-      if (gitignored.has(file.rel)) problems.neither.push(file.rel);
-      else problems.unstored.push(file.rel);
-      continue;
+  for (const [pattern, name] of needed) {
+    if (!patterns.has(pattern)) {
+      problems.push(`.stignore has no "${pattern}" line, so ${counts.get(name)} ${name} file(s) would sync`);
     }
-
-    payloadFiles++;
-    payloadBytes += file.size;
-    const shelf = parts.length > 1 ? parts[0] : "(root)";
-    const bucket = payload.get(shelf) || { files: 0, bytes: 0 };
-    bucket.files++;
-    bucket.bytes += file.size;
-    payload.set(shelf, bucket);
   }
 
-  console.log(`vault:       ${root}`);
-  console.log(`.stignore:   ${rules.length} patterns`);
-  console.log(`git-tracked: ${tracked.length} files`);
-  console.log(`synced:      ${payloadFiles} files, ${human(payloadBytes)}`);
-  for (const [shelf, b] of [...payload.entries()].sort()) {
-    console.log(
-      `  ${shelf.padEnd(20)} ${String(b.files).padStart(4)} files  ${human(b.bytes).padStart(9)}`,
-    );
+  const trackedSet = new Set(tracked);
+  const assets = walk(ROOT).filter(
+    (rel) => !trackedSet.has(rel) && !JUNK.has(path.basename(rel)),
+  );
+  const bytes = assets.reduce((sum, rel) => {
+    try {
+      return sum + fs.statSync(path.join(ROOT, rel)).size;
+    } catch {
+      return sum;
+    }
+  }, 0);
+
+  console.log(`vault:     ${ROOT}`);
+  console.log(`git:       ${tracked.length} tracked files, ${counts.size} kinds`);
+  console.log(`syncthing: ${assets.length} asset files, ${human(bytes)}`);
+  for (const [name, n] of [...counts.entries()].sort()) console.log(`  ${name}: ${n}`);
+
+  if (problems.length) {
+    console.log("");
+    for (const problem of problems.slice(0, 20)) console.log(`FAIL ${problem}`);
+    if (problems.length > 20) console.log(`FAIL … ${problems.length - 20} more`);
+    if (check) process.exit(1);
+  } else {
+    console.log(`\nok: Syncthing ignores every kind git tracks`);
   }
-
-  const report = (label, list) => {
-    if (!list.length) return;
-    console.log(`\n${label} (${list.length}):`);
-    for (const rel of list.slice(0, 20)) console.log(`  ${rel}`);
-    if (list.length > 20) console.log(`  … ${list.length - 20} more`);
-  };
-
-  report("FAIL both git and Syncthing", problems.both);
-  report("WARN in neither (gitignored and stignored)", problems.neither);
-  report("WARN not in git and not synced", problems.unstored);
-
-  const broken = problems.both.length > 0;
-  if (!broken && !problems.neither.length && !problems.unstored.length) {
-    console.log("\nok: git and Syncthing carry disjoint sets");
-  }
-  if (opts.check && broken) process.exit(1);
 }
 
 main();
