@@ -32,7 +32,7 @@ Single source of truth for design assets across four apps:
 
 ## Sources, and which list to open
 
-The **[store page](https://gbs-2805.github.io/asset-ghost/)** is the front door: browse, filter, favourite, from a phone or the laptop. The three files behind it answer the same question in other shapes, and each says so at its own top — `SOURCES.md` (curated per app), `GRAB-LIST.md` (one-click downloads with sizes), `GITHUB-MINES.md` (search recipes). Nothing in any of them is an inventory of this folder.
+The **[store page](https://gbs-2805.github.io/asset-ghost/)** is the front door: browse, filter, favourite, from a phone or the laptop. The three files behind it answer the same question in other shapes, and each says so at its own top — `00_admin/SOURCES.md` (curated per app), `00_admin/GRAB-LIST.md` (one-click downloads with sizes), `00_admin/GITHUB-MINES.md` (search recipes). Nothing in any of them is an inventory of this folder.
 
 ## Admin files
 
