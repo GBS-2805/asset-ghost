@@ -7,6 +7,13 @@ out like the vault: `10_fonts/`, `20_vector/`, `50_blender/hdri/`, `00_admin/`,
 No commits, no branches, no `git pull`. You download a file, it lands in the
 right folder, both machines have it.
 
+## Where the folder lives
+
+Somewhere plain: `~/Assets/asset-ghost/` is the example used below. **Not**
+inside iCloud Drive, OneDrive, or macOS *Desktop & Documents* — those turn files
+into placeholders, Syncthing copies the placeholders, and the folder starts
+failing in a way that looks like "some files just won't open".
+
 ---
 
 ## Once, on the desktop
@@ -18,19 +25,24 @@ right folder, both machines have it.
 2. Install Syncthing: https://syncthing.net/downloads/ → open http://127.0.0.1:8384
 3. **Add Folder**: Folder ID `asset-vault`, Folder Path = that folder,
    Folder Type **Send & Receive**.
-4. **Actions → Show ID** and copy the string.
+4. In that folder's **Options → File Versioning**, choose **Staggered File
+   Versioning**, 30 days. This is the undo button: overwritten and deleted files
+   are kept in `.stversions/` on this machine. Without it, deleting a folder
+   while tidying deletes it from both copies and there is nothing to restore.
+5. **Actions → Show ID** and copy the string.
 
 If you already have a clone of this repo on the desktop, you can use it as-is —
 just delete the hidden `.git` folder inside it first, so the folder is plain files.
 
 ## Once, on the laptop
 
-5. Install Syncthing the same way, open http://127.0.0.1:8384
-6. **Add Remote Device** → paste the desktop's ID. Accept the laptop on the desktop.
-7. Accept the offered `asset-vault`. Point it at a folder of the same name
-   (create it if asked), Folder Type **Receive Only**.
-8. Wait for **Up to Date**. That is every folder and file arriving.
-9. Set the laptop's folder to **Send & Receive** too, so changes go both ways.
+6. Install Syncthing the same way, open http://127.0.0.1:8384
+7. **Add Remote Device** → paste the desktop's ID. Accept the laptop on the desktop.
+8. Accept the offered `asset-vault`. Point it at a folder of the same name
+   (create it if asked), Folder Type **Receive Only**, and set the same
+   **Staggered** versioning on it.
+9. Wait for **Up to Date**. That is every folder and file arriving.
+10. Set the laptop's folder to **Send & Receive** too, so changes go both ways.
 
 ## Daily
 
@@ -41,6 +53,11 @@ Nothing. That is the whole process.
 - Add a folder on either machine → it appears on the other.
 - Both machines must be on for anything to move. There is no server in between.
 
+**The two-second check:** each UI shows the folder as **Send & Receive** and
+**Up to Date**, and neither device row says *paused*. A folder left on **Receive
+Only** silently reverts everything you do on that machine — no error, no
+`.sync-conflict` file, the edit is simply gone by the next morning.
+
 ## If something looks wrong
 
 | Symptom | Cause | Fix |
@@ -50,19 +67,60 @@ Nothing. That is the whole process.
 | File on one machine only | that machine is offline | Syncthing moves files only while both are on |
 | `.sync-conflict-…` file | the same file edited on both machines | open both, keep one, delete the other |
 | Nothing syncs, both online | folder paths differ and one has wrong ID | check both UIs show the same Folder ID, `asset-vault` |
+| Edits on the laptop vanish | that folder is still **Receive Only** | set it to **Send & Receive** |
+| Deleted or overwritten by mistake | versioning | folder → **Versions** in the UI, or `.stversions/` on the machine that had it |
 
-## Two things to know
+## Three things to know
 
 - **Adding a third device** (a phone, a work laptop): before you do, add
   `80_private` to `.stignore` in the folder root, so your tokens stay on your own
   two machines only. That file ships inside the ZIP, so it is already on the
   desktop; it is never synced itself, so a new device starts without it.
+- **`.stignore` is per-machine.** It is never synced, so an entry added on the
+  desktop does not exist on the laptop. Change it on both, or the device you
+  meant to keep cut off starts receiving anyway.
 - **Not a backup.** Both machines hold the same copy, so a deleted file is
-  deleted twice. Keep Time Machine or an external drive on the desktop.
+  deleted twice. Versioning buys you 30 days; keep Time Machine or an external
+  drive on the desktop for everything else.
+
+## How big this gets
+
+The folder is copied in full to both machines, so every gigabyte counts twice,
+and `.stversions/` adds more. Keep the whole thing under roughly **50 GB**, and
+treat `50_blender/hdri/` and `50_blender/libraries/` as what will push it over:
+an HDRI set is tens of gigabytes on its own.
+
+If one machine runs short of disk, that machine's own `.stignore` can skip the
+heaviest shelf — put a dated comment above the line so it is obvious which
+machine is short and why:
+
+```
+// laptop, 2026-11-28: 12 GB free, HDRIs stay on the desktop
+50_blender/hdri/
+```
+
+That is a deliberate, one-machine choice, not a rule. The other machine keeps
+the files, and a folder ignored on the laptop simply never arrives there.
+
+## The admin files, off the machine
+
+`00_admin/LICENSES.md` is the only irreplaceable thing in the folder. Fonts and
+textures can be downloaded again; the trail of what came from where, with which
+licence and on what date, cannot be rebuilt by anyone.
+
+Once a month: open https://github.com/GBS-2805/asset-ghost →
+`00_admin/LICENSES.md` → pencil icon → paste the current contents → **Commit
+changes**. No git, no client, one minute. Do the same for `SOURCES.md` and
+`WISHLIST.md` when they have changed.
+
+The copy in the repo is at worst a month out of date, which is still enough to
+rebuild the ledger if both machines are lost. A ledger that only exists on the
+two machines it describes is one theft away from gone.
 
 ## What the GitHub repo is for
 
-It is the blueprint for this layout and the home of the online store page. It is
-not connected to the folder and never needs to be. If you ever want the layout on
-GitHub to match the folder, download the ZIP again and copy across whatever
-folders or READMEs are missing — a manual job you may never need.
+It is the blueprint for this layout and the home of the online store page, plus
+the monthly copy of the admin files above. It is not connected to the folder and
+never needs to be. If you ever want the layout on GitHub to match the folder,
+download the ZIP again and copy across whatever folders or READMEs are missing —
+a manual job you may never need.
