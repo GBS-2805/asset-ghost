@@ -109,6 +109,13 @@
   footer .footlinks{display:block;margin-top:5px}
   footer a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
   footer a:hover{color:var(--text)}
+  footer .footlinks a{display:inline-block}
+  footer .footlinks a+a::before{content:\"·\";margin:0 .45em;border:0}
+  @media (max-width:560px){
+    footer{padding-right:74px}
+    footer .footlinks a{display:block;margin-top:4px}
+    footer .footlinks a+a::before{content:\"\";margin:0}
+  }
   #shelfbtn{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-ctrl);padding:9px 12px;font:inherit;color:var(--text);cursor:pointer;white-space:nowrap}
   #shelfbtn:active{transform:scale(.97)}
   #navback{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
@@ -188,7 +195,7 @@
   <div id="grid"></div>
   <div id="morewrap" hidden><button id="prevbtn" aria-label="Previous page">← Prev</button><span id="pageinfo">Page 1</span><button id="nextbtn" aria-label="Next page">Next →</button></div>
   <footer>Results via GitHub's public API — ⚖ pill = license check (no license → don't take). ★ saves to Favorites. Never paste a token into this file.
-    <span class="footlinks">The vault's own lists: <a href="https://github.com/GBS-2805/asset-ghost/blob/main/00_admin/SOURCES.md" target="_blank" rel="noopener">sources — curated per app</a> · <a href="https://github.com/GBS-2805/asset-ghost/blob/main/00_admin/GRAB-LIST.md" target="_blank" rel="noopener">downloads — tested links and sizes</a> · <a href="https://github.com/GBS-2805/asset-ghost/blob/main/00_admin/GITHUB-MINES.md" target="_blank" rel="noopener">searches — recipes for the rest</a></span>
+    <span class="footlinks">The vault's own lists: <a href="https://github.com/GBS-2805/asset-ghost/blob/main/00_admin/SOURCES.md" target="_blank" rel="noopener">sources — curated per app</a><a href="https://github.com/GBS-2805/asset-ghost/blob/main/00_admin/GRAB-LIST.md" target="_blank" rel="noopener">downloads — tested links and sizes</a><a href="https://github.com/GBS-2805/asset-ghost/blob/main/00_admin/GITHUB-MINES.md" target="_blank" rel="noopener">searches — recipes for the rest</a></span>
   </footer>
   <button id="totop" aria-label="Back to top">↑</button>
 </main>
