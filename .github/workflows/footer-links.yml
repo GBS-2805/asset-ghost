@@ -12,14 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Patch
         run: python3 tools/footer-links.py
-      - name: Commit if it changed
+      - name: Commit, then delete the scaffolding
         run: |
           git config user.name "vault bot"
           git config user.email "noreply@users.noreply.github.com"
+          git rm -q tools/footer-links.py .github/workflows/footer-links.yml
           git add -A
-          if git diff --staged --quiet; then
-            echo "nothing to commit"
-          else
-            git commit -m "Plain-view the footer links and link the lists back to the store"
-            git push
-          fi
+          git commit -m "Put the footer links back on the rendered view"
+          git push
