@@ -30,10 +30,9 @@ Single source of truth for design assets across four apps:
 
 ## Admin files
 
-- `00_admin/LICENSES.md` — one line per asset: name, source, license
+- `00_admin/LICENSES.md` — one line per asset: name, source, license. This is the only record; nothing generates from it.
 - `00_admin/SOURCES.md` — stores, kit pages, GitHub repos you buy/download from
 - `00_admin/WISHLIST.md` — future purchases/downloads with priority
-- `00_admin/licences.json` — generated from LICENSES.md; other tools (the shelf) read this instead of the prose
 - `00_admin/SYNC.md` — how this one folder reaches both machines (Syncthing; no repo needed)
 
 ## Weekly triage checklist

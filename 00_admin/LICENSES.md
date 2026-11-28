@@ -19,17 +19,17 @@ One line per asset. No licence line = the file does not belong in the vault.
 - A licence that cannot be named is a licence that was not found. Delete the file; do not guess. "Probably free" is not a licence.
 - The trail matters more than the tidiness: when a file leaves, strike the line out rather than deleting it.
 
-## Export
+## Keeping it honest
 
-`00_admin/licences.json` is generated from this file — never edit it by hand:
+This file is the record. Nothing generates from it and nothing checks it, so
+these are the three habits that keep it true:
 
-```
-node 00_admin/export-licences.mjs          # rewrite the JSON
-node 00_admin/export-licences.mjs --check  # exit 1 if it is stale
-```
+- every asset in the folder has a line here
+- every line here points at a file that is actually in the folder
+- a struck-through line (`~~…~~`) is a retired asset, kept so the source and date
+  are not lost
 
-The exporter reads entries below the `---` rule, so new lines go under it.
-A struck-through line stays in the export as `retired: true`.
+New lines go below the `---` rule.
 
 ---
 
