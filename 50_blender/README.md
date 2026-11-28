@@ -2,12 +2,12 @@
 
 The Asset Browser is the database: a file that is not marked as an Asset is not in the library.
 
-| Folder | What goes in it | In git? |
+| Folder | What goes in it | Keep a copy? |
 |---|---|---|
 | `libraries/materials/` | `.blend` asset libraries, materials catalogs | yes |
 | `libraries/models/` | `.blend` model libraries, catalogs | yes |
-| `addons/` | add-on ZIPs and installers | **no** — re-downloadable, recorded in `SOURCES.md` |
-| `hdri/` | `.hdr` / `.exr` environment maps | **no** — too large |
+| `addons/` | add-on ZIPs and installers | only the ones you install — re-downloadable, so `SOURCES.md` carries the URL |
+| `hdri/` | `.hdr` / `.exr` environment maps | the skies you actually light with — they are large and Syncthing copies them to both machines |
 
 ## Setup
 
@@ -15,8 +15,8 @@ File → Preferences → File Paths → Asset Libraries → point at `50_blender
 
 ## Rules
 
-- An add-on is not an asset: the ZIP never enters git, its source URL does.
-- HDRIs are re-downloaded from Poly Haven; `SOURCES.md` is the record, `WISHLIST.md` is the queue.
+- An add-on is not an asset: the ZIP is re-downloadable, so what you keep is its URL in `SOURCES.md`.
+- HDRIs are big. Keep the few you light with in `hdri/` and delete the rest after the job — `SOURCES.md` says where to get them again, `WISHLIST.md` is the queue.
 - One travel format per model: `.blend` where shaders must survive, glTF only when the file has to leave Blender.
 
 ## Where to get more

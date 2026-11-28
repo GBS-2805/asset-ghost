@@ -29,9 +29,8 @@ these are the three habits that keep it true:
 - a struck-through line (`~~…~~`) is a retired asset, kept so the source and date
   are not lost
 
-New lines go below the `---` rule.
-
 ---
 
+New lines go below this rule.
 
 - _example: inter_sans_ofl.woff2 — 10_fonts/sans/inter_sans_ofl.woff2 — https://github.com/rsms/inter — SIL OFL 1.1 — 2026-11-28_

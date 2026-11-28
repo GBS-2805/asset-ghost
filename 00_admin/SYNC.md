@@ -55,7 +55,8 @@ Nothing. That is the whole process.
 
 - **Adding a third device** (a phone, a work laptop): before you do, add
   `80_private` to `.stignore` in the folder root, so your tokens stay on your own
-  two machines only.
+  two machines only. That file ships inside the ZIP, so it is already on the
+  desktop; it is never synced itself, so a new device starts without it.
 - **Not a backup.** Both machines hold the same copy, so a deleted file is
   deleted twice. Keep Time Machine or an external drive on the desktop.
 
