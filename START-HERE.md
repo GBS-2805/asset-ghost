@@ -33,7 +33,7 @@ Unzip → put the `.otf` files in `10_fonts/sans/` (or the right style) → keep
 They export as .svg → `20_vector/icons/iconify_whatitshows_open.svg` → one line in `00_admin/LICENSES.md`. Done.
 
 **"Poly Haven gave me a kitchen HDRI (.exr)."**
-→ `50_blender/hdri/`. Those files are big, so nothing else keeps a copy — Syncthing puts them on both machines. See `00_admin/SYNC.md`.
+→ `50_blender/hdri/`. They are big, so the only copies are your two machines and the backup drive — Syncthing puts them on both. See `00_admin/SYNC.md`.
 
 **"Plasticity emailed me a license token."**
 Copy it into `80_private/plasticity-academic_token.txt` AND into your password manager as a secure note. Keep the installer in `80_private/` too. Never publish it, never paste it into chats.
