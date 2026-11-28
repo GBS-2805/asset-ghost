@@ -1,84 +1,67 @@
-# How the files get to both machines
+# Both machines, same folder
 
-One method. Two tools doing one job each:
+The vault folder on each machine is the same thing: the repo's layout — `10_fonts/`,
+`20_vector/`, `50_blender/hdri/`, `00_admin/`, all of it — with your files in it.
+Syncthing keeps the two copies identical. Git is how the desktop publishes.
 
-- **Syncthing** copies the files (`10_fonts/`, `50_blender/hdri/`, textures, everything).
-- **git** copies the docs (`*.md`, `00_admin/`, the store page).
+**One rule:** the desktop holds `.git`. Everything else is a normal file that
+syncs both ways.
 
-Cells below are what you type. Menus are what you click.
+```
+desktop   ~/Assets/asset-ghost/   ← the clone, has .git, commits + pushes
+laptop    ~/Assets/asset-ghost/   ← same folder, no .git, never commits
+                     ▲
+                     └── Syncthing: everything except .git
+```
 
 ---
 
-## 1. On the desktop — the machine that already has the files
+## On the desktop
 
-1. Install it: https://syncthing.net/downloads/ then open http://127.0.0.1:8384
-2. **Add Folder**:
+1. Keep your existing clone where it is. That folder is the vault.
+2. Install Syncthing: https://syncthing.net/downloads/ → http://127.0.0.1:8384
+3. **Add Folder**: Folder ID `asset-vault`, Folder Path = the clone, Folder Type
+   **Send & Receive**.
+4. **Actions → Show ID**, copy it.
 
-   | Field | Value |
-   |---|---|
-   | Folder ID | `asset-vault` |
-   | Folder Path | your vault clone |
-   | Folder Type | **Send Only** |
+`.stignore` is already in the folder and carries the one exclusion. Do not delete it.
 
-3. **Actions → Show ID** and copy the long string. The laptop needs it in step 5.
+## On the laptop
 
-Send Only means this machine pushes and never pulls. Until step 9 that is
-deliberate: the desktop is the only truth while the laptop catches up.
+5. Install Syncthing, open http://127.0.0.1:8384
+6. **Add Remote Device** → paste the desktop's ID. Accept the laptop on the desktop.
+7. Accept the offered `asset-vault` folder. Point it at a folder of the same name
+   (create it if Syncthing asks) and set Folder Type **Receive Only**.
+8. Wait for **Up to Date**. That is the whole library arriving, layout and all.
+9. Set the laptop's folder to **Send & Receive** too. Now edits flow both ways.
 
-## 2. On the laptop — the empty one
+The laptop has no `.git`, so `git status` there does nothing — expected. Its files
+are real files; open them, edit them, add to them.
 
-4. Install Syncthing the same way, open http://127.0.0.1:8384
-5. **Add Remote Device**: paste the desktop's ID from step 3.
-   The desktop will ask to accept the laptop — accept it there.
-6. Clone the docs, anywhere you like (the path does not have to match):
-   ```
-   git clone https://github.com/GBS-2805/asset-ghost.git
-   ```
-7. The desktop now offers the folder `asset-vault`. Accept it, point it at the
-   clone from step 6, Folder Type **Receive Only**.
-8. Leave it alone until the folder shows **Up to Date**. That is the first full
-   copy. Do not edit files on either machine while it runs.
+## Daily
 
-## 3. Once the laptop says Up to Date
-
-9. Set **both** folders to **Send & Receive** in their UIs. From now on changes
-   flow both ways. (A Send Only folder never pulls, which is why this step matters.)
-10. Prove the split still holds, on each machine:
-    ```
-    node 00_admin/sync-check.mjs --check
-    ```
-    Want `ok: Syncthing ignores every kind git tracks`.
-11. Prove files move: put any file in `01_inbox/` on the laptop. It should appear
-    on the desktop within seconds.
-
-## From then on
-
-- **Files: nothing.** Download, drop it in a shelf, it is on both machines.
-  No commit, no action.
-- **Docs: commit from the desktop, pull on the laptop.**
+- **Files: nothing.** Download, drop into the right shelf, both machines have it.
+- **Committing: desktop only.**
   ```
-  git pull
+  git add -A          ← no
+  git add 00_admin/LICENSES.md 10_fonts/sans/Inter-Regular.otf   ← yes
+  git commit -m "Add Inter" && git push
   ```
-- **Never `git add -A`.** It would put fonts and HDRIs into the repository
-  history, where they cannot be removed without a rewrite.
+  Name the paths. `git add -A` would pull fonts and HDRIs into the repository.
+- **Layout changes** (a new shelf, a renamed one): make them in the repo, pull on
+  the desktop, and Syncthing carries the new folders to the laptop.
 
 ## If something looks wrong
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Laptop folder empty | accepted the share but never finished | wait for *Up to Date*; check both machines are on |
-| Desktop shows *Out of Sync* | desktop is still Send Only | step 9 |
-| Laptop shows *Out of Sync* | laptop is still Receive Only | step 9 |
-| File on one machine only | that machine is offline | Syncthing only moves files while both are on |
-| `sync-check` prints FAIL | a doc got tracked that Syncthing also syncs | read the FAIL line, fix `.stignore` or untrack the file |
+| Laptop folder empty | first sync not finished | wait for *Up to Date*, both machines on |
+| New folder missing on laptop | created after sync started, still scanning | wait, or hit *Rescan* |
+| File on one machine only | that machine is offline | Syncthing moves files only while both are on |
+| `.sync-conflict-…` file appears | same file edited on both machines | open both, keep one, delete the other |
+| Laptop has a `.git` | it was cloned there too | delete it; the desktop owns history |
 
-## Why `.stignore` exists at all
+## Not a backup
 
-Syncthing is told to skip every path git tracks. Without that, both tools write
-the same files and a stale copy can overwrite a fresh one. `.stignore` and
-`sync-check.mjs` are that boundary; you do not have to think about them daily.
-
-## What this method does not do
-
-It is not a backup. Both machines hold the same copy, so a deleted file is
-deleted twice. Keep Time Machine or an external drive running on the desktop.
+Both machines hold the same copy, so a deletion is a deletion twice. Keep Time
+Machine or an external drive on the desktop.
