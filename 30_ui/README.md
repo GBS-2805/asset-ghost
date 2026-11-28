@@ -15,4 +15,4 @@ The vault touches UI only where files have to travel; live kits stay in Figma.
 
 ## Where to get more
 
-`00_admin/SOURCES.md` → Figma (Community, Untitled UI, Iconify, Blush); `GRAB-LIST.md` → FIGMA (Carbon Design Kit).
+`00_admin/SOURCES.md` → Figma (Community, Untitled UI, Iconify, Blush); `00_admin/GRAB-LIST.md` → FIGMA (Carbon Design Kit).

@@ -12,7 +12,7 @@
 - An icon set is filed as a set, in its own folder (`lucide/`, `tabler/`) — never exploded into one flat folder.
 - One travel format: SVG. An `.ai` or `.eps` master stays with the source, not here.
 - Optimise before filing, but never strip a `<title>` or a licence comment the set ships with.
-- Logos: the *file* is CC0 or OFL; the *trademark* is not. Put the brand's usage rule on the `LICENSES.md` line.
+- Logos: the *file* is CC0 or OFL; the *trademark* is not. Put the brand's usage rule on the `00_admin/LICENSES.md` line.
 
 ## Where to get more
 

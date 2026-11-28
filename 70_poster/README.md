@@ -16,4 +16,4 @@ Illustrator is the finishing engine. This shelf holds what goes in and what come
 
 ## Where to get more
 
-`SOURCES.md` → Illustrator (Fontshare, The Mockup Club, Blobmaker); `GRAB-LIST.md` → REFERENCE ARCHIVES (Smithsonian CC0, Rijksmuseum, NYPL).
+`00_admin/SOURCES.md` → Illustrator (Fontshare, The Mockup Club, Blobmaker); `00_admin/GRAB-LIST.md` → REFERENCE ARCHIVES (Smithsonian CC0, Rijksmuseum, NYPL).
