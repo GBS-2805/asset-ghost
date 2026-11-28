@@ -40,6 +40,8 @@ Copy it into `80_private/plasticity-academic_token.txt` AND into your password m
 
 ## Do this once, in the first week: install Billfish (free)
 
+**Before Billfish, set up Syncthing** — it is what puts this folder on both machines; the steps start at step 1 of `00_admin/SYNC.md`.
+
 Billfish is a free app (Windows/Mac) that puts a visual browser on top of this folder — thumbnails, search, tags, drag-drop filing, browser clipper. It doesn't copy or move anything: it looks at these same folders.
 
 1. Download from **billfish.cn** (the .cn domain — NOT billfish.org, that's a fishing charity) → install → create a library.
