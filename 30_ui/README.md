@@ -10,6 +10,7 @@ The vault touches UI only where files have to travel; live kits stay in Figma.
 ## Rules
 
 - A UI kit is one file — the `.fig` or the token JSON, not a folder of screenshots of the kit.
+- **A paid kit keeps its proof.** File the order confirmation and the licence text (or a PDF of the licence page) beside the kit in `exports/`; the `00_admin/LICENSES.md` line names the licence, and this is what you produce if a client or an auditor asks.
 - Design tokens (`tokens.json`, `.ase`) are the travel format between Figma, code and the shelves above; they live here, not in `40_raster/palettes/`.
 - Carbon's kit is 400 MB: download, open in Figma, file the `.fig` — the ZIP does not belong in the vault.
 

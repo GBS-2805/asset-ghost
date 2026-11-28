@@ -9,11 +9,12 @@ One line per asset. No licence line = the file does not belong in the vault.
 - `name` — the file as filed, e.g. `inter_sans_ofl.woff2`
 - `path` — relative to the vault root, e.g. `10_fonts/sans/inter_sans_ofl.woff2`
 - `source` — the URL the file came from, not the site's name
-- `license` — the licence as the source states it (`SIL OFL 1.1`, `CC0 1.0`, `MIT`, `own work`)
+- `license` — the licence as the source states it (`SIL OFL 1.1`, `CC0 1.0`, `MIT`, `own work`); where the source ships the text, keep that copy beside the asset
 - `date` — the day it was filed, `YYYY-MM-DD`
 
 ## Rules
 
+- **One machine writes this file.** Append lines on the desktop. On the laptop, jot the new names in a plain note and add them the next time you are at the desktop — the laptop reads this file fine, it just does not write it. This is the one file in the vault edited from both sides, which makes it the likeliest `.sync-conflict`, and a conflict here loses a line rather than a file.
 - One line per file. A set is one line only where every file in it shares the licence; otherwise one line per folder, licence stated once with the file count.
 - Own work is logged too: source `own work`, licence as you grant it (`own work — personal, all rights reserved`).
 - A licence that cannot be named is a licence that was not found. Delete the file; do not guess. "Probably free" is not a licence.
