@@ -1,5 +1,7 @@
 # Resources — 4-app loadout
 
+> Appendix to the [store page](https://gbs-2805.github.io/asset-ghost/) — the curated list per app, for when browsing isn't the right shape.
+
 Grouped by what feeds each app. Cross-app entries listed once under feeding primary.
 Rules unchanged: license-first (`LICENSES.md`), one format, one copy.
 
