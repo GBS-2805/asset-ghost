@@ -34,7 +34,7 @@ Single source of truth for design assets across four apps:
 - `00_admin/SOURCES.md` — stores, kit pages, GitHub repos you buy/download from
 - `00_admin/WISHLIST.md` — future purchases/downloads with priority
 - `00_admin/licences.json` — generated from LICENSES.md; other tools (the shelf) read this instead of the prose
-- `00_admin/SYNC.md` — how the whole folder reaches both machines (Syncthing, everything but `.git`)
+- `00_admin/SYNC.md` — how this one folder reaches both machines (Syncthing; no repo needed)
 
 ## Weekly triage checklist
 
@@ -42,7 +42,7 @@ Single source of truth for design assets across four apps:
 - [ ] every new file named `source-name_variant_license.ext`
 - [ ] new assets logged in LICENSES.md
 - [ ] Blender: new materials/models marked as assets + cataloged
-- [ ] Figma: new kits/components published to team library, local copies deleted
+- [ ] Figma: new kits/components/published to team library, local copies deleted
 
 ## Blender wiring (once)
 

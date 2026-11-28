@@ -1,9 +1,8 @@
-// Syncthing: copy everything except git's own history.
+// Syncthing: copy the folder, minus the junk.
 //
-// The folder on each machine is the vault: same layout as the repo, 10_fonts/
-// through 80_private/, docs included. Only .git is machine-specific — the
-// desktop owns it and does the committing. Syncing it would corrupt it, and
-// Syncthing's own maintainers say so.
+// There is no repository in this folder — it is plain files, laid out like the
+// vault. The .git line is only a safety net in case you ever put a clone here;
+// syncing a .git directory corrupts it, so it stays excluded either way.
 .git
 .stversions
 .stfolder
