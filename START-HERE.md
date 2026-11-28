@@ -30,7 +30,7 @@ This is the idiot-proof version. The serious docs (README.md, 00_admin/) can wai
 Unzip → put the `.otf` files in `10_fonts/sans/` (or the right style) → keep the `license.txt` next to them → double-click the .otf → **Install** so it appears in Illustrator → one line in `00_admin/LICENSES.md`. Done.
 
 **"I saved 10 icons from Iconify."**
-They export as .svg → `20_vector/icons/iconify_whatitshows_open.svg` → one line in LICENSES.md. Done.
+They export as .svg → `20_vector/icons/iconify_whatitshows_open.svg` → one line in `00_admin/LICENSES.md`. Done.
 
 **"Poly Haven gave me a kitchen HDRI (.exr)."**
 → `50_blender/hdri/`. Those files are big, so nothing else keeps a copy — Syncthing puts them on both machines. See `00_admin/SYNC.md`.
@@ -38,7 +38,7 @@ They export as .svg → `20_vector/icons/iconify_whatitshows_open.svg` → one l
 **"Plasticity emailed me a license token."**
 Copy it into `80_private/plasticity-academic_token.txt` AND into your password manager as a secure note. Keep the installer in `80_private/` too. Never publish it, never paste it into chats.
 
-## Do this once, in the first week: install Billfish (free)
+## Do this once, in the first week: Syncthing, then Billfish (free)
 
 **Before Billfish, set up Syncthing** — it is what puts this folder on both machines; the steps start at step 1 of `00_admin/SYNC.md`.
 
@@ -56,7 +56,7 @@ And if Billfish ever gets discontinued: folders are still exactly as organized a
 1. Open `01_inbox/`.
 2. For each file: move it home (table above) **or delete it**. Can't decide? Ask once per file type, then you know forever.
 3. Spot a file with no license info anywhere in the vault? Delete it or find its license.
-4. **Spot-check one shelf** — pick the next one on the list (fonts → vector → ui → raster → blender → cad → poster): every file has a line in `LICENSES.md`, every line has a file. One shelf a week is the whole audit.
+4. **Spot-check one shelf** — pick the next one on the list (fonts → vector → ui → raster → blender → cad → poster): every file has a line in `00_admin/LICENSES.md`, every line has a file. One shelf a week is the whole audit.
 5. Close. Done. That is the entire maintenance cost.
 
 Skipped a month? No disaster — the inbox just has 40 files. One long coffee, triage, back to normal.

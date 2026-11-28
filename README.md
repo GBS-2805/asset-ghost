@@ -41,11 +41,11 @@ Single source of truth for design assets across four apps:
 
 - [ ] `01_inbox/` empty
 - [ ] every new file named `source-name_variant_license.ext`
-- [ ] new assets logged in LICENSES.md
+- [ ] new assets logged in `00_admin/LICENSES.md`
 - [ ] one shelf spot-checked against the ledger — every file has a line, every line has a file; rotate fonts → vector → ui → raster → blender → cad → poster
 - [ ] Blender: new materials/models marked as assets + cataloged
 - [ ] Figma: new kits/components published to team library, local copies deleted
-- [ ] **monthly:** paste `00_admin/LICENSES.md` (plus `SOURCES.md` / `WISHLIST.md` if they changed) onto github.com — the off-site copy; the how is in `00_admin/SYNC.md`
+- [ ] **monthly:** paste `00_admin/LICENSES.md` onto github.com, plus the other two admin docs if they changed — the off-site copy; the how is in `00_admin/SYNC.md`
 
 ## Blender wiring (once)
 

@@ -75,9 +75,10 @@ Only** silently reverts everything you do on that machine — no error, no
 - **Adding a third device**: see **A third device** below. Its own `.stignore`
   with `80_private` in it comes first, so your tokens stay on your own two
   machines.
-- **`.stignore` is per-machine.** It is never synced, so an entry added on the
-  desktop does not exist on the laptop. Change it on both, or the device you
-  meant to keep cut off starts receiving anyway.
+- **`.stignore` is per-machine.** It is never synced, and an entry only ever
+  affects the machine it sits on: writing `50_blender/hdri/` on the desktop does
+  not stop the laptop receiving HDRIs — the line has to go on the laptop. Same
+  reason a new device starts with no `.stignore` at all.
 - **Not a backup.** Both machines hold the same copy, so a deleted file is
   deleted twice. Versioning buys you 30 days; keep Time Machine or an external
   drive on the desktop for everything else.
@@ -109,7 +110,9 @@ home. A third Syncthing device fixes both. An old laptop, a Raspberry Pi or a
 mini PC left switched on is enough — it needs no screen, only power, a disk big
 enough for the library, and Syncthing running.
 
-1. Install Syncthing on it and add it as a device on the desktop, as in step 7.
+1. Install Syncthing on it, then add it as a device on the desktop — paste the ID
+   the new machine shows under **Actions → Show ID**, and accept the desktop on
+   the new machine. Same pairing as step 7, just the other way round.
 2. Accept the offered `asset-vault` into a folder with room, Folder Type
    **Receive Only**.
 3. In *that device's* `.stignore` — a new machine starts without one, since the
