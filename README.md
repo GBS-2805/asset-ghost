@@ -37,7 +37,7 @@ Single source of truth for design assets across four apps:
 - `00_admin/WISHLIST.md` — future purchases/downloads with priority
 - `00_admin/SYNC.md` — how this one folder reaches both machines (Syncthing; no repo needed)
 
-## Weekly triage checklist
+## Weekly and monthly checklist
 
 - [ ] `01_inbox/` empty
 - [ ] every new file named `source-name_variant_license.ext`
