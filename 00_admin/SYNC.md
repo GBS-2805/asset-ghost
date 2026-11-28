@@ -119,8 +119,13 @@ two machines it describes is one theft away from gone.
 
 ## What the GitHub repo is for
 
-It is the blueprint for this layout and the home of the online store page, plus
-the monthly copy of the admin files above. It is not connected to the folder and
-never needs to be. If you ever want the layout on GitHub to match the folder,
-download the ZIP again and copy across whatever folders or READMEs are missing —
-a manual job you may never need.
+Three jobs: the starting layout (the ZIP), the online store page, and the monthly
+copy of the admin files above. It is **not a mirror of this folder**, and chasing
+it as one is not worth doing.
+
+The layout it ships is a snapshot taken the day you download it. Folders you
+invent later — `15_motion/`, a new shelf, a README of your own — exist only on
+your machines, and that is fine: re-creating a missing folder and its one-line
+README takes a minute, while a half-maintained blueprint looks authoritative and
+is not. So never unzip a fresh download over a live folder. If you ever do need
+the layout again, take the folders you are missing from the ZIP and nothing else.

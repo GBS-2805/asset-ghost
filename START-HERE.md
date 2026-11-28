@@ -51,7 +51,7 @@ Billfish is a free app (Windows/Mac) that puts a visual browser on top of this f
 
 And if Billfish ever gets discontinued: folders are still exactly as organized as before. Nothing to migrate.
 
-## The weekly cleanup (2 minutes, once a week)
+## The weekly cleanup (15 minutes, once a week)
 
 1. Open `01_inbox/`.
 2. For each file: move it home (table above) **or delete it**. Can't decide? Ask once per file type, then you know forever.
@@ -70,5 +70,5 @@ Skipped a month? No disaster — the inbox just has 40 files. One long coffee, t
 ## What this folder does NOT do (so nobody's disappointed)
 
 - No app auto-scans it — **one exception:** Blender's Asset Browser, pointed at `50_blender/libraries/` once. Then materials/models really do appear inside Blender automatically.
-- The whole folder rides between your two machines on Syncthing (`00_admin/SYNC.md`). Nothing here is uploaded anywhere, so there is no off-site copy — see the backup note in that file.
+- The assets ride between your two machines on Syncthing (`00_admin/SYNC.md`). The only thing that leaves them is `00_admin/`, pasted into GitHub once a month — so there is still no off-site copy of the assets themselves; see the backup note in that file.
 - Nothing replaces the apps. It's just the tidy shelf they all reach into.
