@@ -72,10 +72,9 @@ Only** silently reverts everything you do on that machine — no error, no
 
 ## Three things to know
 
-- **Adding a third device** (a phone, a work laptop): before you do, add
-  `80_private` to `.stignore` in the folder root, so your tokens stay on your own
-  two machines only. That file ships inside the ZIP, so it is already on the
-  desktop; it is never synced itself, so a new device starts without it.
+- **Adding a third device**: see **A third device** below. Its own `.stignore`
+  with `80_private` in it comes first, so your tokens stay on your own two
+  machines.
 - **`.stignore` is per-machine.** It is never synced, so an entry added on the
   desktop does not exist on the laptop. Change it on both, or the device you
   meant to keep cut off starts receiving anyway.
@@ -101,6 +100,33 @@ machine is short and why:
 
 That is a deliberate, one-machine choice, not a rule. The other machine keeps
 the files, and a folder ignored on the laptop simply never arrives there.
+
+## A third device
+
+Two machines that sync to each other are a copy, not a backup: one theft, fire
+or spilled coffee takes both, and neither is any help when you are away from
+home. A third Syncthing device fixes both. An old laptop, a Raspberry Pi or a
+mini PC left switched on is enough — it needs no screen, only power, a disk big
+enough for the library, and Syncthing running.
+
+1. Install Syncthing on it and add it as a device on the desktop, as in step 7.
+2. Accept the offered `asset-vault` into a folder with room, Folder Type
+   **Receive Only**.
+3. In *that device's* `.stignore` — a new machine starts without one, since the
+   file is never synced — put `80_private` first, so the tokens never land
+   there. Add `50_blender/hdri/` too if the disk is small.
+4. Wait for **Up to Date**, then leave it alone. There is no other maintenance.
+
+Receive Only is what stops you working on a backup by accident. On a day you
+actually want to work away from home, flip that folder to **Send & Receive** for
+the session and back afterwards — and put the versioning on it as well, since a
+copy that overwrites something is the one place you want an undo.
+
+**A phone or tablet is a fourth device with strings attached.** Syncthing's
+official Android app was archived in December 2024 — the maintained client is
+Syncthing-Fork — and there is no official iOS app at all. Add one only for the
+shelves you browse away from a desk (fonts, vector), with `80_private` ignored,
+and expect it to sync only while the other devices are awake.
 
 ## The admin files, off the machine
 
