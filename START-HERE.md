@@ -65,10 +65,10 @@ Skipped a month? No disaster — the inbox just has 40 files. One long coffee, t
 
 - 🏷️ **No license = not kept.** (Check the download page for "free" / CC0 — 10 seconds.)
 - 📛 **Name for future-you:** `source-name_whatitis.ext`. Too lazy? Fine — the folder already says a lot.
-- 🚫 **`80_private/` never leaves your two machines.**
+- 🚫 **`80_private/` is never published**, and nothing carries it off your machines automatically — it has two deliberate copies of its own (see `80_private/README.md`).
 
 ## What this folder does NOT do (so nobody's disappointed)
 
 - No app auto-scans it — **one exception:** Blender's Asset Browser, pointed at `50_blender/libraries/` once. Then materials/models really do appear inside Blender automatically.
-- The assets ride between your two machines on Syncthing (`00_admin/SYNC.md`). The only thing that leaves them is `00_admin/`, pasted into GitHub once a month — so there is still no off-site copy of the assets themselves; see the backup note in that file.
+- Syncthing is not a backup. Three layers cover that: versioning for the last 30 days, a drive or a third machine for the assets, and the monthly paste of `00_admin/` to GitHub for the ledger. All three are written down in `00_admin/SYNC.md`.
 - Nothing replaces the apps. It's just the tidy shelf they all reach into.

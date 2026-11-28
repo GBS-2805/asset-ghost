@@ -80,8 +80,8 @@ Only** silently reverts everything you do on that machine — no error, no
   not stop the laptop receiving HDRIs — the line has to go on the laptop. Same
   reason a new device starts with no `.stignore` at all.
 - **Not a backup.** Both machines hold the same copy, so a deleted file is
-  deleted twice. Versioning buys you 30 days; keep Time Machine or an external
-  drive on the desktop for everything else.
+  deleted twice. Versioning buys you 30 days; the other two layers are below, in
+  **Backups, in three layers**.
 
 ## How big this gets
 
@@ -131,11 +131,25 @@ Syncthing-Fork — and there is no official iOS app at all. Add one only for the
 shelves you browse away from a desk (fonts, vector), with `80_private` ignored,
 and expect it to sync only while the other devices are awake.
 
-## The admin files, off the machine
+## Backups, in three layers
 
-`00_admin/LICENSES.md` is the only irreplaceable thing in the folder. Fonts and
-textures can be downloaded again; the trail of what came from where, with which
-licence and on what date, cannot be rebuilt by anyone.
+Two synced machines are not a backup: both copies obey the same mistake, and one
+theft takes both. These three layers cover the three different ways you lose
+something. None of them is optional.
+
+1. **Versioning — the last 30 days.** On since step 4. Restores what you deleted
+   or overwrote: **Versions** in the folder's UI, or `.stversions/` on the
+   machine that had it. It is the only layer that needs no remembering, and the
+   only one that fills the disk, so it is a safety net and not an archive.
+2. **One copy that isn't a machine — the assets.** A Time Machine backup on the
+   desktop, or an external drive the folder gets copied to, monthly-ish: drag it
+   across, or `rsync -a ~/Assets/asset-ghost/ /Volumes/Drive/asset-ghost/`. This
+   is what survives a stolen bag, a dead SSD or a fire. If the drive is not
+   encrypted, leave `80_private/` out of the copy. **A third device** covers this
+   layer too and needs no remembering, but it sits in the same building, so the
+   drive still earns its place.
+3. **The admin files, off the machine — the ledger.** The one thing in the folder
+   that cannot be rebuilt from anywhere.
 
 Once a month: open https://github.com/GBS-2805/asset-ghost →
 `00_admin/LICENSES.md` → pencil icon → paste the current contents → **Commit
@@ -144,7 +158,11 @@ changes**. No git, no client, one minute. Do the same for `SOURCES.md` and
 
 The copy in the repo is at worst a month out of date, which is still enough to
 rebuild the ledger if both machines are lost. A ledger that only exists on the
-two machines it describes is one theft away from gone.
+two machines it describes is one theft away from gone. This is why the admin
+files get a layer of their own: the assets in layer 2 can be downloaded again,
+and this one cannot.
+
+`80_private/` splits off layer 2 and is covered in `80_private/README.md`.
 
 ## What the GitHub repo is for
 
