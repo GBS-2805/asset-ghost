@@ -1,9 +1,6 @@
 # 🔎 GitHub Mines — one-click searches
 
-> Appendix to the [store page](https://gbs-2805.github.io/asset-ghost/) — search recipes for things the store hasn't crawled.
-
-Not sure which list you want? [Back to the store page](https://gbs-2805.github.io/asset-ghost/) and browse.
-
+> Appendix to the [store page](https://gbs-2805.github.io/asset-ghost/) — search recipes for things the store hasn't crawled. Not sure which list you want? That link is the way back.
 Every link is a live GitHub search, pre-filtered. Stars = crowd quality rank;
 `pushed:>2025-01-01` = only alive repos; open-source asset repos always carry a
 LICENSE file in the repo root — the license-first rule applies the same as anywhere.
