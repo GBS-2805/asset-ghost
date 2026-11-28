@@ -8,7 +8,7 @@
 - **⚠ HUGE** — do not Download ZIP. Open the folder tree and take the handful of files you need; the rest is 1–9 GB you will never open.
 - A repo with no licence file in its root is not downloadable, however good it looks.
 
-**Repos browsed & verified live on Feb build.** Sizes marked where it matters — don't one-click anything marked HUGE.
+**Repos browsed and verified when this list was written.** Sizes marked where it matters — don't one-click anything marked HUGE.
 
 ---
 
@@ -101,7 +101,7 @@
 
 ---
 
-**About "cloning":** files can't leave my sandbox to your PC — but the links above download straight from GitHub to your Downloads folder. Clone in git terms means copying history; Download ZIP is what you actually want.
+**About "cloning":** a clone is git's word for copying a repo with all of its history and a hidden `.git` folder inside. You want neither. **Download ZIP** gives you the plain files, and that is the whole of step 1 in `00_admin/SYNC.md`.
 ---
 
 ## 🏛 REFERENCE ARCHIVES — museum-grade, free
