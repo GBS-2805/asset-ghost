@@ -35,9 +35,10 @@ Single source of truth for design assets across four apps:
 - `00_admin/LICENSES.md` — one line per asset: name, source, license. This is the only record; nothing generates from it.
 - `00_admin/SOURCES.md` — stores, kit pages, GitHub repos you buy/download from
 - `00_admin/WISHLIST.md` — future purchases/downloads with priority
+- `00_admin/LAPTOP-QUEUE.md` — ledger lines the laptop queued; the desktop appends them and clears the queue
 - `00_admin/SYNC.md` — how this one folder reaches both machines (Syncthing; no repo needed)
 
-## Weekly and monthly checklist
+## Weekly, monthly and yearly checklist
 
 - [ ] `01_inbox/` empty
 - [ ] every new file named `source-name_variant_license.ext`
@@ -46,6 +47,7 @@ Single source of truth for design assets across four apps:
 - [ ] Blender: new materials/models marked as assets + cataloged
 - [ ] Figma: new kits/components published to team library, local copies deleted
 - [ ] **monthly:** paste `00_admin/LICENSES.md` onto github.com, plus the other two admin docs if they changed — the off-site copy; the how is in `00_admin/SYNC.md`
+- [ ] **yearly:** restore drill — pull one file back from `.stversions`, copy one file off the backup drive, and read `00_admin/LICENSES.md` from GitHub rather than from the folder. Whatever fails is the layer to fix.
 
 ## Blender wiring (once)
 

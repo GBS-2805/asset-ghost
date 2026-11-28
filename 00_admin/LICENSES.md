@@ -14,7 +14,7 @@ One line per asset. No licence line = the file does not belong in the vault.
 
 ## Rules
 
-- **One machine writes this file.** Append lines on the desktop. On the laptop, jot the new names in a plain note and add them the next time you are at the desktop — the laptop reads this file fine, it just does not write it. This is the one file in the vault edited from both sides, which makes it the likeliest `.sync-conflict`, and a conflict here loses a line rather than a file.
+- **One machine writes this file.** Append lines on the desktop. On the laptop, put the lines in `00_admin/LAPTOP-QUEUE.md` instead and move them here the next time you are at the desktop — the laptop reads this file fine, it just does not write it. This is the one file in the vault edited from both sides, which makes it the likeliest `.sync-conflict`, and a conflict here loses a line rather than a file.
 - One line per file. A set is one line only where every file in it shares the licence; otherwise one line per folder, licence stated once with the file count.
 - Own work is logged too: source `own work`, licence as you grant it (`own work — personal, all rights reserved`).
 - A licence that cannot be named is a licence that was not found. Delete the file; do not guess. "Probably free" is not a licence.
