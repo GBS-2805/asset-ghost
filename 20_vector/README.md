@@ -13,6 +13,7 @@
 - One travel format: SVG. An `.ai` or `.eps` master stays with the source, not here.
 - Optimise before filing, but never strip a `<title>` or a licence comment the set ships with.
 - Logos: the *file* is CC0 or OFL; the *trademark* is not. Put the brand's usage rule on the `00_admin/LICENSES.md` line.
+- **Pin the set's release** on that line (`Lucide 1.75.0`, `simple-icons 14.2`). Icon sets add, rename and retire glyphs every few months; without the version, "the icons I use" stops meaning anything the first time you update.
 
 ## Where to get more
 

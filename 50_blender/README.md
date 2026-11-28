@@ -15,7 +15,7 @@ File → Preferences → File Paths → Asset Libraries → point at `50_blender
 
 ## Rules
 
-- An add-on is not an asset: the ZIP is re-downloadable, so what you keep is its URL in `00_admin/SOURCES.md`.
+- An add-on is not an asset: the ZIP is re-downloadable, so what you keep is its URL in `00_admin/SOURCES.md` — with its version (`nijiGPen 1.6`), because add-ons break across Blender releases and "the one I had" is not a version.
 - HDRIs are big. Keep the few you light with in `hdri/` and delete the rest after the job — `00_admin/SOURCES.md` says where to get them again, `00_admin/WISHLIST.md` is the queue.
 - One travel format per model: `.blend` where shaders must survive, glTF only when the file has to leave Blender.
 
