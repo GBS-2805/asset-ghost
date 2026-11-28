@@ -10,7 +10,7 @@ Single source of truth for design assets across four apps:
 1. **Apps are databases for what they manage.** Figma cloud holds UI kits/components/plugins. Blender's Asset Browser catalogs 3D. Only files apps can't manage live here.
 2. **License-first:** no license → doesn't enter the vault. Log every addition in `00_admin/LICENSES.md`.
 3. **Inbox triage:** downloads land in `01_inbox/` and are sorted or deleted weekly. Weekly, no exceptions.
-4. **Naming:** `source-name_variant_license.ext` (e.g. `blush_outline-woman_cc0.svg`).
+4. **Naming:** `source-name_variant_license.ext` (e.g. `blush_outline-woman_cc0.svg`). A name has to survive both machines: no `: ? * " < > |`, no trailing dots or spaces, no two names differing only in case (`Inter.otf` / `inter.otf` collide and one gets renamed), and keep the whole path under ~200 characters so Explorer and Illustrator can open it.
 5. **One format, one copy:** store the travel format (SVG / OTF / PNG / blend / STEP), never per-app duplicates.
 6. **Asset Browser test:** a 3D asset that isn't marked/cataloged in Blender's Asset Browser isn't in the library.
 7. **Secrets stay private:** tokens/keys live only in `80_private/`. That folder syncs between your two machines and is never published. Never paste tokens, keys, or passwords into chats, issues, or READMEs.
@@ -19,6 +19,7 @@ Single source of truth for design assets across four apps:
 
 | Folder | Feeds | Holds |
 |---|---|---|
+| `01_inbox/` | (you) | the loading dock — unsorted downloads, emptied every week |
 | `10_fonts/` | Figma, Illustrator | .otf/.ttf + license.txt per family, grouped display/serif/sans/mono |
 | `20_vector/` | Illustrator, Figma, Blender | .svg only: illustrations, icons, logos, textures |
 | `30_ui/` | Figma (cloud-first) | exported kit bits + plugin reinstallers not kept in Figma |
@@ -27,6 +28,7 @@ Single source of truth for design assets across four apps:
 | `60_cad/` | Plasticity (later: NX Student) | STEP exports (`step-library/`) + read-only `.f3d` Fusion archive (`fusion/`) |
 | `70_poster/` | Illustrator | poster templates, print presets, final exports |
 | `80_private/` | (you) | tokens, license keys, installer copies — **never published** |
+| `tools/` | your browser | `store.html`, the online asset store, and its saved favourites — a source catalogue, not part of the library |
 
 ## Admin files
 
@@ -40,6 +42,7 @@ Single source of truth for design assets across four apps:
 - [ ] `01_inbox/` empty
 - [ ] every new file named `source-name_variant_license.ext`
 - [ ] new assets logged in LICENSES.md
+- [ ] one shelf spot-checked against the ledger — every file has a line, every line has a file; rotate fonts → vector → ui → raster → blender → cad → poster
 - [ ] Blender: new materials/models marked as assets + cataloged
 - [ ] Figma: new kits/components published to team library, local copies deleted
 

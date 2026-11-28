@@ -56,7 +56,8 @@ And if Billfish ever gets discontinued: folders are still exactly as organized a
 1. Open `01_inbox/`.
 2. For each file: move it home (table above) **or delete it**. Can't decide? Ask once per file type, then you know forever.
 3. Spot a file with no license info anywhere in the vault? Delete it or find its license.
-4. Close. Done. That is the entire maintenance cost.
+4. **Spot-check one shelf** — pick the next one on the list (fonts → vector → ui → raster → blender → cad → poster): every file has a line in `LICENSES.md`, every line has a file. One shelf a week is the whole audit.
+5. Close. Done. That is the entire maintenance cost.
 
 Skipped a month? No disaster — the inbox just has 40 files. One long coffee, triage, back to normal.
 
