@@ -30,6 +30,10 @@ Single source of truth for design assets across four apps:
 | `80_private/` | (you) | tokens, license keys, installer copies — **never published** |
 | `tools/` | your browser | `store.html`, the online asset store, and its saved favourites — a source catalogue, not part of the library |
 
+## Sources, and which list to open
+
+The **[store page](https://gbs-2805.github.io/asset-ghost/)** is the front door: browse, filter, favourite, from a phone or the laptop. The three files behind it answer the same question in other shapes, and each says so at its own top — `SOURCES.md` (curated per app), `GRAB-LIST.md` (one-click downloads with sizes), `GITHUB-MINES.md` (search recipes). Nothing in any of them is an inventory of this folder.
+
 ## Admin files
 
 - `00_admin/LICENSES.md` — one line per asset: name, source, license. This is the only record; nothing generates from it.

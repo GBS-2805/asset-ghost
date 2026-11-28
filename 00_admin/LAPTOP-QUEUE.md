@@ -13,7 +13,7 @@ vault edited from both machines.
 ## How it works
 
 1. On the laptop, after filing an asset, add its line below **Waiting** — the same
-   five fields as the ledger (`name — path — source — license — date`).
+   six fields as the ledger (`name — path — source — license — version — date`).
 2. Next time you are at the desktop, paste each line into `00_admin/LICENSES.md`
    under its `---` rule, then delete it from this file.
 3. Empty queue means the ledger is current.
