@@ -1,0 +1,35 @@
+// .stignore — what Syncthing must NOT carry.
+//
+// Job split in this folder:
+//   git        → docs, folder structure, the store site (.md, .gitkeep, 00_admin/, tools/)
+//   Syncthing  → every asset file you actually downloaded (fonts, SVG, blend, PNG, exr…)
+//
+// Syncthing never syncs this file itself, so git is how both machines get it.
+// Keep the two sets disjoint: a file carried by both is a file that can fight.
+// Run `node 00_admin/sync-check.mjs --check` after editing this file.
+
+// ——— git's own machinery ———
+.git
+.stversions
+.stfolder
+.stignore
+
+// ——— docs and structure: git only ———
+/.gitignore
+/README.md
+/START-HERE.md
+/index.html
+/00_admin
+/tools
+*.md
+.gitkeep
+
+// ——— OS junk ———
+.DS_Store
+Thumbs.db
+desktop.ini
+
+// ——— left out on purpose: this is how you choose a side ———
+// 80_private/ syncs too (it is gitignored, so Syncthing is its only route to
+// the other machine). If you ever add a third device that is not yours, put
+// a line `80_private` here and re-check.

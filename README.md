@@ -34,6 +34,8 @@ Single source of truth for design assets across four apps:
 - `00_admin/SOURCES.md` — stores, kit pages, GitHub repos you buy/download from
 - `00_admin/WISHLIST.md` — future purchases/downloads with priority
 - `00_admin/licences.json` — generated from LICENSES.md; other tools (the shelf) read this instead of the prose
+- `00_admin/SYNC.md` — how the asset files reach both machines (Syncthing); git carries docs only
+- `00_admin/sync-check.mjs` — proves the two carriers never overlap; `--check` exits 1 if they do
 
 ## Weekly triage checklist
 

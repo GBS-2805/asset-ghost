@@ -16,7 +16,7 @@ This is the idiot-proof version. The serious docs (README.md, 00_admin/) can wai
 | a photo, texture, mockup | "flat picture that's a real image" | `40_raster/photos/` or `.../textures/` etc. |
 | a Blender add-on zip | "a thing I install INSIDE Blender" | `50_blender/addons/` |
 | a Blender material or model I like | "3D stuff" | `50_blender/libraries/materials/` or `.../models/` (then mark as Asset in Blender) |
-| an HDRI sky | "the 360° lighting thing" | `50_blender/hdri/` (`.exr` = too big for GitHub, disk-only) |
+| an HDRI sky | "the 360° lighting thing" | `50_blender/hdri/` (`.exr` = too big for GitHub; Syncthing carries it, git doesn't) |
 | a CAD file (.step / .stl) | "a 3D printable / measurable thing" | `60_cad/step-library/` |
 | a poster template | "something I edit in Illustrator" | `70_poster/templates/` |
 | a license key or token | "a password-like secret" | `80_private/` — 🚫 never uploaded, never shared |
@@ -33,7 +33,7 @@ Unzip → put the `.otf` files in `10_fonts/sans/` (or the right style) → keep
 They export as .svg → `20_vector/icons/iconify_whatitshows_open.svg` → one line in LICENSES.md. Done.
 
 **"Poly Haven gave me a kitchen HDRI (.exr)."**
-→ `50_blender/hdri/`. Those files are gitignored (too big for GitHub) — fine, they just live on disk.
+→ `50_blender/hdri/`. Those files are gitignored (too big for GitHub) — fine: Syncthing puts them on both machines, git leaves them alone. See `00_admin/SYNC.md`.
 
 **"Plasticity emailed me a license token."**
 Copy it into `80_private/plasticity-academic_token.txt` AND into your password manager as a secure note. Keep the installer in `80_private/` too. Never commit, never paste into chats.
@@ -62,10 +62,10 @@ Skipped a month? No disaster — the inbox just has 40 files. One long coffee, t
 
 - 🏷️ **No license = not kept.** (Check the download page for "free" / CC0 — 10 seconds.)
 - 📛 **Name for future-you:** `source-name_whatitis.ext`. Too lazy? Fine — the folder already says a lot.
-- 🚫 **`80_private/` never leaves your machine.**
+- 🚫 **`80_private/` never leaves your two machines.**
 
 ## What this folder does NOT do (so nobody's disappointed)
 
 - No app auto-scans it — **one exception:** Blender's Asset Browser, pointed at `50_blender/libraries/` once. Then materials/models really do appear inside Blender automatically.
-- GitHub only backs up small/text files; secrets and giant .exr/.zip are excluded on purpose.
+- GitHub only backs up small/text files; secrets and giant .exr/.zip are excluded on purpose — Syncthing carries those between your machines instead (`00_admin/SYNC.md`).
 - Nothing replaces the apps. It's just the tidy shelf they all reach into.

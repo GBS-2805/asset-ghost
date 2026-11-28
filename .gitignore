@@ -14,5 +14,14 @@ Thumbs.db
 
 # Environment maps are too heavy for git; SOURCES.md is the record.
 # Only the maps themselves are skipped — everything else in hdri/ syncs.
+# (Syncthing carries these between the two machines; see 00_admin/SYNC.md.)
 *.exr
 *.hdr
+
+# Secrets never enter git — README rule 7. Syncthing is their only route to
+# the other machine, which is why 80_private/ is absent from .stignore.
+80_private/*
+!80_private/README.md
+
+# Syncthing conflict copies are resolved by hand, never committed.
+*.sync-conflict-*
