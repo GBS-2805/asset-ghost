@@ -10,5 +10,5 @@ Everything lands here first. Nothing goes from a download straight onto a shelf.
 4. Move it into the shelf that owns it, into the subfolder named in that shelf's README.
 5. One travel format per asset — no `.otf` beside the `.woff2`, no `.zip` beside the unpacked folder.
 
-This folder's contents are gitignored: an inbox is a work surface, not a backup.
+This folder syncs to your other machine like everything else: an inbox is a work surface, not a backup.
 Anything here that matters gets filed — filing is what makes it part of the vault.

@@ -13,7 +13,7 @@ Single source of truth for design assets across four apps:
 4. **Naming:** `source-name_variant_license.ext` (e.g. `blush_outline-woman_cc0.svg`).
 5. **One format, one copy:** store the travel format (SVG / OTF / PNG / blend / STEP), never per-app duplicates.
 6. **Asset Browser test:** a 3D asset that isn't marked/cataloged in Blender's Asset Browser isn't in the library.
-7. **Secrets stay out of git:** tokens/keys live only in `80_private/` (gitignored). Never paste tokens, keys, or passwords into chats, issues, or READMEs.
+7. **Secrets stay private:** tokens/keys live only in `80_private/`. That folder syncs between your two machines and is never published. Never paste tokens, keys, or passwords into chats, issues, or READMEs.
 
 ## Map
 
@@ -26,7 +26,7 @@ Single source of truth for design assets across four apps:
 | `50_blender/` | Blender | addons (.zip), asset libraries (.blend, marked as assets), HDRI, brushes |
 | `60_cad/` | Plasticity (later: NX Student) | STEP exports (`step-library/`) + read-only `.f3d` Fusion archive (`fusion/`) |
 | `70_poster/` | Illustrator | poster templates, print presets, final exports |
-| `80_private/` | (you) | tokens, license keys, installer copies — **never committed, gitignored** |
+| `80_private/` | (you) | tokens, license keys, installer copies — **never published** |
 
 ## Admin files
 
