@@ -1,102 +1,84 @@
-# Two machines, one vault
+# How the files get to both machines
 
-Git carries the documentation and the folder structure. It does **not** carry the
-asset files — `10_fonts/`, `50_blender/hdri/`, textures and the rest are too big
-for a repository, and the old plan (`.exr`/`.hdr` "disk-only") left them on
-whichever machine downloaded them.
+One method. Two tools doing one job each:
 
-Syncthing carries the files. It is free, runs on macOS and Windows, and needs no
-account: the two machines find each other directly.
+- **Syncthing** copies the files (`10_fonts/`, `50_blender/hdri/`, textures, everything).
+- **git** copies the docs (`*.md`, `00_admin/`, the store page).
 
-- Download: https://syncthing.net/downloads/
-- Docs for the ignore file: https://docs.syncthing.net/users/ignoring.html
-
-| Carrier | Holds | Reaches the other machine by |
-|---|---|---|
-| **git** | `*.md`, `.gitkeep`, `00_admin/`, `tools/`, `index.html` | `git pull` |
-| **Syncthing** | every asset file you downloaded | peer-to-peer, automatically |
-| **neither** | nothing, on purpose | — |
-
-The rule that makes this safe: **the two sets never overlap.** Syncthing is told
-to leave every git-tracked path alone, so a doc can never be overwritten by a
-stale copy from the other machine, and an asset can never sneak into a commit.
-`.stignore` at the vault root does that work, and `sync-check.mjs` proves it.
+Cells below are what you type. Menus are what you click.
 
 ---
 
-## Once per machine
+## 1. On the desktop — the machine that already has the files
 
-Do this on the desktop **and** the laptop, in this order.
-
-1. **Clone the vault first.** Syncthing needs `.stignore` in place *before* the
-   first sync, or the first version of everything goes across.
-   ```
-   git clone https://github.com/GBS-2805/asset-ghost.git
-   ```
-   Put it wherever you keep work. The path may differ on the two machines —
-   only the folder ID has to match.
-
-2. **Install Syncthing** and open its web UI (usually http://127.0.0.1:8384/).
-
-3. **Copy the Device ID** from *Actions → Show ID* on each machine, and add the
-   other one under *Actions → Settings → Devices → +*. Both machines get each
-   other; Syncthing is peer-to-peer, so there is no server in the middle.
-
-4. **Add the vault as a folder**, on the first machine only — *Add Folder*:
+1. Install it: https://syncthing.net/downloads/ then open http://127.0.0.1:8384
+2. **Add Folder**:
 
    | Field | Value |
    |---|---|
    | Folder ID | `asset-vault` |
-   | Folder Path | the clone from step 1 |
-   | Folder Type | Send & Receive |
-   | File Versioning | Simple File Versioning, keep **5** |
+   | Folder Path | your vault clone |
+   | Folder Type | **Send Only** |
 
-   Share it with the other device from the same dialog's *Sharing* tab. The
-   other machine will offer to accept it — accept, and point it at **its own**
-   clone. The folder ID must be exactly `asset-vault` on both.
+3. **Actions → Show ID** and copy the long string. The laptop needs it in step 5.
 
-5. **Check it.** On each machine:
+Send Only means this machine pushes and never pulls. Until step 9 that is
+deliberate: the desktop is the only truth while the laptop catches up.
+
+## 2. On the laptop — the empty one
+
+4. Install Syncthing the same way, open http://127.0.0.1:8384
+5. **Add Remote Device**: paste the desktop's ID from step 3.
+   The desktop will ask to accept the laptop — accept it there.
+6. Clone the docs, anywhere you like (the path does not have to match):
    ```
-   node 00_admin/sync-check.mjs --check
+   git clone https://github.com/GBS-2805/asset-ghost.git
    ```
-   `ok: Syncthing ignores every kind git tracks` is the line you want. A
-   `FAIL` means a tracked file would be carried by Syncthing too.
+7. The desktop now offers the folder `asset-vault`. Accept it, point it at the
+   clone from step 6, Folder Type **Receive Only**.
+8. Leave it alone until the folder shows **Up to Date**. That is the first full
+   copy. Do not edit files on either machine while it runs.
 
-6. **Prove it moves.** Drop a test file in `01_inbox/` on the desktop. It should
-   appear on the laptop within seconds, and `git status` should stay clean on
-   both.
+## 3. Once the laptop says Up to Date
 
----
+9. Set **both** folders to **Send & Receive** in their UIs. From now on changes
+   flow both ways. (A Send Only folder never pulls, which is why this step matters.)
+10. Prove the split still holds, on each machine:
+    ```
+    node 00_admin/sync-check.mjs --check
+    ```
+    Want `ok: Syncthing ignores every kind git tracks`.
+11. Prove files move: put any file in `01_inbox/` on the laptop. It should appear
+    on the desktop within seconds.
 
-## Daily habits
+## From then on
 
-- **Files: do nothing.** Put a download in `01_inbox/`, file it into a shelf, it
-  is on both machines. No commit.
-- **Docs: commit as before.** A line in `00_admin/LICENSES.md` travels by
-  `git pull`, not by Syncthing — that is why `*.md` is in `.stignore`.
-- **Never `git add -A`.** It bypasses the whole split and can put a 40 MB font
-  into the repository history, where it cannot be removed without a rewrite.
-  Add doc paths by name.
-- **Pull before you log.** Both machines push to `main` and nothing protects it,
-  so `LICENSES.md` is the one file both machines write. Pull first, then add
-  your line.
+- **Files: nothing.** Download, drop it in a shelf, it is on both machines.
+  No commit, no action.
+- **Docs: commit from the desktop, pull on the laptop.**
+  ```
+  git pull
+  ```
+- **Never `git add -A`.** It would put fonts and HDRIs into the repository
+  history, where they cannot be removed without a rewrite.
 
-## When a file changes on both machines at once
+## If something looks wrong
 
-Syncthing keeps both copies and names one
-`something.sync-conflict-20261128-101500-ABCDEF.txt`. It is excluded from git,
-so it can never be committed. Open both, keep the right one, delete the other.
+| Symptom | Cause | Fix |
+|---|---|---|
+| Laptop folder empty | accepted the share but never finished | wait for *Up to Date*; check both machines are on |
+| Desktop shows *Out of Sync* | desktop is still Send Only | step 9 |
+| Laptop shows *Out of Sync* | laptop is still Receive Only | step 9 |
+| File on one machine only | that machine is offline | Syncthing only moves files while both are on |
+| `sync-check` prints FAIL | a doc got tracked that Syncthing also syncs | read the FAIL line, fix `.stignore` or untrack the file |
 
-## If a folder looks empty on the laptop
+## Why `.stignore` exists at all
 
-Check, in order: Syncthing shows the folder as *Up to Date*; the path in the
-folder settings points at that machine's own clone; `80_private/` has not been
-sent to a third device. Then run `node 00_admin/sync-check.mjs` and look at the
-`syncthing:` line — 0 asset files means the shelf is genuinely empty, not failing.
+Syncthing is told to skip every path git tracks. Without that, both tools write
+the same files and a stale copy can overwrite a fresh one. `.stignore` and
+`sync-check.mjs` are that boundary; you do not have to think about them daily.
 
-## What deliberately does not travel
+## What this method does not do
 
-- `.git`, `00_admin/`, `tools/`, `index.html` — git's job.
-- `.DS_Store`, `Thumbs.db`, `desktop.ini`, `*.sync-conflict-*` — junk.
-- `.exr` / `.hdr` still do not enter git. They *do* sync now; that is the point
-  of this setup.
+It is not a backup. Both machines hold the same copy, so a deleted file is
+deleted twice. Keep Time Machine or an external drive running on the desktop.
