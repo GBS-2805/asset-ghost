@@ -4,8 +4,9 @@ This is the idiot-proof version. The serious docs (README.md, 00_admin/) can wai
 
 ## The whole system in 20 seconds
 
-> One folder. When you download something for design work, put it here instead of `Downloads/`.
+> One folder. When you download something for design work, the keepers go here instead of `Downloads/`.
 > Sorted folders so you can find things later. One clean-up day per week. That's it.
+> Anything over ~200 MB gets unzipped in `Downloads/` first — only the files you want ride the sync.
 
 ## "I downloaded something. Where does it go?"
 

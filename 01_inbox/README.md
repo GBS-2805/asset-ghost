@@ -1,6 +1,6 @@
 # 01_inbox — the loading dock
 
-Everything lands here first. Nothing goes from a download straight onto a shelf.
+Small things land here first. Big downloads get triaged in `~/Downloads` and only the keeper comes in — see **Big downloads skip the inbox** below.
 
 ## Weekly triage (ten minutes)
 
@@ -12,3 +12,9 @@ Everything lands here first. Nothing goes from a download straight onto a shelf.
 
 This folder syncs to your other machine like everything else: an inbox is a work surface, not a backup.
 Anything here that matters gets filed — filing is what makes it part of the vault.
+
+## Big downloads skip the inbox
+
+Anything over roughly **200 MB** — an HDRI set, a `.blend` library, a texture pack, a 400 MB `.fig` — stays in `~/Downloads` until you have unpacked it and know which files you actually want.
+
+This folder syncs to both machines, so a 9 GB download that lands here crosses the network twice and takes two disks' worth of space before you have decided it is worth keeping. Unzip it in `~/Downloads`, move only the keepers into the shelf, delete the download. The inbox stays for things that need a decision, and the weekly triage stays ten minutes instead of an hour.
