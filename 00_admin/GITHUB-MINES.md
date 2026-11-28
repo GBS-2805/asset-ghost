@@ -4,6 +4,10 @@ Every link is a live GitHub search, pre-filtered. Stars = crowd quality rank;
 `pushed:>2025-01-01` = only alive repos; open-source asset repos always carry a
 LICENSE file in the repo root — the license-first rule applies the same as anywhere.
 
+The filters were written on **2026-11-28**, back when `pushed:>2025-01-01` meant
+"touched within the last year". Bump that year once a year, or the searches quietly
+start including dead repos.
+
 ## Topic pages (human-curated rivers)
 
 - [Illustration](https://github.com/topics/illustration)

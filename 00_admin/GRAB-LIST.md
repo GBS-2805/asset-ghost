@@ -8,7 +8,7 @@
 - **⚠ HUGE** — do not Download ZIP. Open the folder tree and take the handful of files you need; the rest is 1–9 GB you will never open.
 - A repo with no licence file in its root is not downloadable, however good it looks.
 
-**Repos browsed and verified when this list was written.** Sizes marked where it matters — don't one-click anything marked HUGE.
+**Repos, sizes and star counts checked on 2026-11-28.** Sizes are approximate and grow with every release — look before one-clicking anything marked HUGE.
 
 ---
 
