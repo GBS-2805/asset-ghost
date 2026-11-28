@@ -42,7 +42,7 @@ Single source of truth for design assets across four apps:
 - [ ] every new file named `source-name_variant_license.ext`
 - [ ] new assets logged in LICENSES.md
 - [ ] Blender: new materials/models marked as assets + cataloged
-- [ ] Figma: new kits/components/published to team library, local copies deleted
+- [ ] Figma: new kits/components published to team library, local copies deleted
 
 ## Blender wiring (once)
 
