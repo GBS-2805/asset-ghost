@@ -2,6 +2,8 @@
 
 > Appendix to the [store page](https://gbs-2805.github.io/asset-ghost/) — the curated list per app, for when browsing isn't the right shape.
 
+Not sure which list you want? [Back to the store page](https://gbs-2805.github.io/asset-ghost/) and browse.
+
 Grouped by what feeds each app. Cross-app entries listed once under feeding primary.
 Rules unchanged: license-first (`LICENSES.md`), one format, one copy.
 
