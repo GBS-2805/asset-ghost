@@ -3,6 +3,8 @@
 **Figma · Illustrator · Plasticity · Blender**, plus **Billfish** as the visual layer over the vault (free, Win+Mac).
 One job per app; files travel via SVG/OTF/PNG/STEP/blend.
 
+_Prices, versions and "abandoned since" claims below were checked on **2026-11-28**. Everything in here moves — re-check before you pay or migrate._
+
 ## Billfish — the vault's face
 - **Free** (Win/Mac), lives at billfish.cn. Rougher edges than Eagle (CN-first localization, slower polish) but 85% of the value at $0.
 - **Upgrade path — Eagle** (eagle.cool): $34.95 ONE-TIME, 2 devices (any mix of macOS/Windows), lifetime free updates, 30-day full trial. Educational discount was discontinued May 2026, so no student price. If Eagle's polish makes you file daily instead of weekly-begrudgingly, it's the best value-per-dollar buy in this whole stack. Either app reads the same folders, so zero switching cost later.

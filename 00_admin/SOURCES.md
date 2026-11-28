@@ -3,6 +3,8 @@
 Grouped by what feeds each app. Cross-app entries listed once under feeding primary.
 Rules unchanged: license-first (`LICENSES.md`), one format, one copy.
 
+_Star counts, free tiers and "active/abandoned" notes were checked on **2026-11-28**. Links rot and projects die — treat this as a starting list, not a guarantee._
+
 ## Billfish (the vault's visual layer)
 - [Billfish](https://billfish.cn/) — free asset manager (Win/Mac); library points at this vault's folders; exclude 80_private. **English UI: yes** (EN + 中文 toggle; the clipper's store listing lists both) — translation is imperfect but serviceable. Note: billfish.org is a fishing-conservation charity, NOT the app
 - [TagStudio](https://github.com/TagStudioDev/TagStudio) — open-source tag organizer, active (7k+ stars) but alpha — the FOSS one to watch

@@ -2,6 +2,8 @@
 
 Next downloads/purchases, in priority order. Move to SOURCES.md + inbox once acquired.
 
+_Prices below were checked on **2026-11-28**; vendors change them without notice._
+
 ## Downloads (free)
 - [ ] nijiGPen — github.com/chsh2/nijiGPen → `50_blender/addons/`
 - [ ] Grease Pencil Tools + Pepeland brushes — extensions.blender.org → `50_blender/addons/`
