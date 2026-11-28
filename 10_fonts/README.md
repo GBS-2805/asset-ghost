@@ -1,0 +1,21 @@
+# 10_fonts — type
+
+One face, one file, one licence line. Subfolders are by role, not by foundry.
+
+| Folder | What goes in it |
+|---|---|
+| `display/` | poster and headline faces — large sizes, strong personality |
+| `serif/` | text serifs, old-style through didone |
+| `sans/` | grotesk, neo-grotesk, geometric and humanist sans |
+| `mono/` | monospaced faces, screen and code |
+
+## Rules
+
+- Travel format is **woff2** for anything that may go on the web. Keep the foundry's original only where conversion is forbidden — the licence wins over the format rule.
+- The licence file sits beside the face as `source-name_license.txt` where the foundry ships one; where it does not, the `LICENSES.md` line carries the terms and the URL.
+- A variable face is one file, not one file per weight.
+- Subsetting is a licence question before it is a size question; note the answer on the `LICENSES.md` line.
+
+## Where to get more
+
+`00_admin/GRAB-LIST.md` → FONTS: Inter, JetBrains Mono and Overused Grotesk are one-click and OFL. Google Fonts' `ofl/` tree is 3 GB — browse it, never download the repo.

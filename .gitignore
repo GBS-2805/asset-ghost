@@ -2,13 +2,22 @@
 .DS_Store
 Thumbs.db
 
-# Don't track heavy binaries that can be re-downloaded (log them in SOURCES.md instead)
+# Unsorted intake: a work surface, not a backup (see 01_inbox/README.md)
 01_inbox/*
+!01_inbox/README.md
+!01_inbox/.gitkeep
+
+# Add-on ZIPs are re-downloadable; their source URL is the record (see 50_blender/README.md)
 50_blender/addons/*
+!50_blender/addons/README.md
+!50_blender/addons/.gitkeep
+
+# HDRIs are too heavy for git; SOURCES.md is the record
 *.exr
 *.hdr
+50_blender/hdri/*
 !50_blender/hdri/.gitkeep
 
-# NEVER commit tokens/keys/license files (see 80_private/README.md)
+# NEVER commit tokens/keys/licence files (see 80_private/README.md)
 80_private/*
 !80_private/README.md

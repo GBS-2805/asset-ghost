@@ -1,0 +1,18 @@
+# 30_ui — app and web UI
+
+The vault touches UI only where files have to travel; live kits stay in Figma.
+
+| Folder | What goes in it |
+|---|---|
+| `exports/` | `.fig` exports, component packs, design-token files |
+| `plugins/` | plugin installers and notes, only where the plugin is load-bearing |
+
+## Rules
+
+- A UI kit is one file — the `.fig` or the token JSON, not a folder of screenshots of the kit.
+- Design tokens (`tokens.json`, `.ase`) are the travel format between Figma, code and the shelves above; they live here, not in `40_raster/palettes/`.
+- Carbon's kit is 400 MB: download, open in Figma, file the `.fig` — the ZIP does not belong in git.
+
+## Where to get more
+
+`00_admin/SOURCES.md` → Figma (Community, Untitled UI, Iconify, Blush); `GRAB-LIST.md` → FIGMA (Carbon Design Kit).

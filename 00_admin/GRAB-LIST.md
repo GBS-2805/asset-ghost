@@ -1,6 +1,13 @@
 # 📦 GRAB-LIST — one-click downloads from GitHub
 
 **How to download:** click a **⬇ one-click** link below (or on any repo page: green `<> Code` ▾ → **Download ZIP**). No git, no account needed.
+
+## How to read the marks
+
+- **⬇ one-click** — Download ZIP is fine; the whole thing belongs in the vault.
+- **⚠ HUGE** — do not Download ZIP. Open the folder tree and take the handful of files you need; the rest is 1–9 GB you will never open.
+- A repo with no licence file in its root is not downloadable, however good it looks.
+
 **Repos browsed & verified live on Feb build.** Sizes marked where it matters — don't one-click anything marked HUGE.
 
 ---
@@ -10,7 +17,7 @@
 | What | Get it | Notes |
 |---|---|---|
 | **Keychron hardware design files** — 100+ keyboard/mice models (`.stp`, `.dxf`, `DWG`) | [Repo](https://github.com/Keychron/Keychron-Keyboards-Hardware-Design) → open any keyboard folder → README → direct `.stp` links | real professional industrial CAD, perfect Plasticity practice/reference. Not in the zip — links point at Keychron's server |
-| **KiCad official 3D library** — thousands of STEP parts | [⬇ one-click ZIP (1.2 GB)](https://github.com/KiCad/kicad-packages3D/archive/refs/heads/master.zip) — or browse [Folders](https://github.com/KiCad/kicad-packages3D) and grab single `.step` | connectors, components, enclosures — massive STEP sandbox |
+| **KiCad official 3D library** — thousands of STEP parts | ⚠ HUGE (1.2 GB) — browse [Folders](https://github.com/KiCad/kicad-packages3D) and grab single `.step` files | connectors, components, enclosures — massive STEP sandbox |
 | **FreeCAD parts library** — bolts, gears, electronics, furniture, architectural pieces | [⬇ one-click ZIP](https://github.com/FreeCAD/FreeCAD-library/archive/refs/heads/master.zip) | mixed formats; STEP/FCStd — useful man-made parts for hard-surface scenes |
 
 ### 🖨 Things to actually print

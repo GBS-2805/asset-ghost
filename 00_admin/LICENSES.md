@@ -1,6 +1,24 @@
 # License Log
 
-One line per asset. Format: `- name — source — license — date`
-No license recorded = file doesn't belong in the vault.
+One line per asset. No licence line = the file does not belong in the vault.
 
-- _example: Inter — rsms.me/inter — SIL OFL 1.1 — 2024-01-01_
+```
+- name — path — source — license — date
+```
+
+- `name` — the file as filed, e.g. `inter_sans_ofl.woff2`
+- `path` — relative to the vault root, e.g. `10_fonts/sans/inter_sans_ofl.woff2`
+- `source` — the URL the file came from, not the site's name
+- `license` — the licence as the source states it (`SIL OFL 1.1`, `CC0 1.0`, `MIT`, `own work`)
+- `date` — the day it was filed, `YYYY-MM-DD`
+
+## Rules
+
+- One line per file. A set is one line only where every file in it shares the licence; otherwise one line per folder, licence stated once with the file count.
+- Own work is logged too: source `own work`, licence as you grant it (`own work — personal, all rights reserved`).
+- A licence that cannot be named is a licence that was not found. Delete the file; do not guess. "Probably free" is not a licence.
+- The trail matters more than the tidiness: when a file leaves, strike the line out rather than deleting it.
+
+---
+
+- _example: inter_sans_ofl.woff2 — 10_fonts/sans/inter_sans_ofl.woff2 — https://github.com/rsms/inter — SIL OFL 1.1 — 2026-11-28_
