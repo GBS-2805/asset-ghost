@@ -37,3 +37,14 @@ these are the three habits that keep it true:
 New lines go below this rule.
 
 - _example: inter_sans_ofl.woff2 — 10_fonts/sans/inter_sans_ofl.woff2 — https://github.com/rsms/inter — SIL OFL 1.1 — 4.1 — 2026-11-28_
+- Inter-4.1/ (152 files) — 10_fonts/sans/ — https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip — SIL OFL 1.1 — 4.1 — 2026-11-29
+- JetBrainsMono-2.304/ (52 files) — 10_fonts/mono/ — https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip — SIL OFL 1.1 — 2.304 — 2026-11-29
+- Overused-Grotesk-main/ (110 files) — 10_fonts/display/ — https://github.com/RandomMaerks/Overused-Grotesk/archive/refs/heads/main.zip — SIL OFL 1.1 — n/a, branch main — 2026-11-29
+- 20_vector/icons/icons/ from lucide-icons-1.75.0.zip (4,182 files: 2,091 svg + 2,091 json) — 20_vector/icons/ — https://github.com/lucide-icons/lucide/releases/download/1.75.0/lucide-icons-1.75.0.zip — ISC — 1.75.0 — 2026-11-29
+- fluentui-emoji-main/ (12,637 files) — 20_vector/illustrations/ — https://github.com/microsoft/fluentui-emoji/archive/refs/heads/main.zip — MIT — n/a, branch main — 2026-11-29
+- carbon-design-kit-master/ (81 files, 65 .sketch) — 30_ui/exports/ — https://github.com/carbon-design-system/carbon-design-kit/archive/refs/heads/master.zip — Apache-2.0 — n/a, branch master — 2026-11-29
+- kenney-main/ (53,098 files: 48,281 png, 4,812 glb) — 50_blender/libraries/models/ — https://github.com/shorepine/kenney/archive/refs/heads/main.zip — CC0 1.0, stated in its README — n/a, branch main — 2026-11-29
+- SuperTinyIcons-master/ (1,941 files: 775 svg, 483 .url) — 20_vector/logos/ — https://github.com/edent/SuperTinyIcons/archive/refs/heads/master.zip — MIT — n/a, branch master — 2026-11-29
+- simple-icons-develop/ (3,539 files: 3,476 svg) — 20_vector/logos/ — https://github.com/simple-icons/simple-icons/archive/refs/heads/develop.zip — CC0 1.0 copyright with brand trademarks excluded, see DISCLAIMER.md — n/a, branch develop — 2026-11-29
+- sticker-mockup-freebie-master/ (8 files, 52.5 MB .psd + 3 .psb) — 40_raster/mockups/ — https://github.com/dennisreimers/sticker-mockup-freebie/archive/refs/heads/master.zip — GraphicBurger royalty-free freebie, no redistribution; the repo's MIT covers only the repo — n/a, branch master — 2026-11-29
+- gridfinity_extended_openscad-main/ (193 files: 116 .scad, 26 .stl) — 60_cad/step-library/ — https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip — GPL-3.0 — n/a, branch main — 2026-11-29

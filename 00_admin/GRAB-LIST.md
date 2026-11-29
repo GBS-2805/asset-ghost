@@ -8,7 +8,7 @@
 
 - **⬇ one-click** — Download ZIP is fine; the whole thing belongs in the vault.
 - **⚠ HUGE** — do not Download ZIP. Open the folder tree and take the handful of files you need; the rest is bulk you will never open.
-- **⛔ NO LICENCE** — no licence file in the repo root, so it never enters the vault (README rule 2). Kept here so the same suggestion is not made twice.
+- **⛔ NO LICENCE** — nothing in the repo names a licence: no licence file and no licence statement in the README. It never enters the vault (README rule 2). Kept here so the same suggestion is not made twice.
 
 **Repos, sizes and star counts checked on 2026-11-28; licences, sizes and file counts re-checked on 2026-11-29.** Sizes are approximate and grow with every release — look before one-clicking anything marked HUGE.
 
@@ -26,9 +26,9 @@
 
 | What | Get it | Notes |
 |---|---|---|
-| **NASA 3D models** — 342 real spacecraft/tool scans (STL) | ⚠ HUGE (5 GB) — [browse folders](https://github.com/nasa/NASA-3D-Resources) | reference the real thing — rovers, engines, tools |
+| **NASA 3D models** — 342 real spacecraft/tool scans (STL) | ⚠ HUGE (5 GB) — [browse folders](https://github.com/nasa/NASA-3D-Resources) | reference the real thing — rovers, engines, tools. Public domain: its README says these assets are "free and without copyright" (no LICENSE file) — follow NASA's usage guidelines, and keep the logo/insignia out |
 | **PAROL6 desktop robot arm** — printable 6-axis robot | ⚠ HUGE (133 MB zip, 327 MB unpacked) — [browse `STL/`](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/tree/main/STL) and take the parts you print | 3.5k★, real moving robot, serious flex. Only 45 of the zip's 7,862 files are STL; the rest is firmware, BOM and docs |
-| **Robot duck** — printable biped walker | ⛔ NO LICENCE — [repo](https://github.com/LuwuDynamics/xgoduck_hardware) has none | 2k★ and 191 files, 98 of them STL — but nothing enters the vault without a licence |
+| **Robot duck** — printable biped walker | [⬇ one-click ZIP](https://github.com/LuwuDynamics/xgoduck_hardware/archive/refs/heads/master.zip) — CC BY-NC-SA 4.0 | 2k★, 191 files, 98 STL. `LICENSING.md` (not named LICENSE, which is why GitHub's API says "none") grants non-commercial use only: credit Luwu Dynamics, link the licence, share adaptations under the same one. Built on Pollen Robotics' Microduck |
 | **Gridfinity extended** — the legendary modular storage bins | [⬇ one-click ZIP](https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip) | print an organized drawer system for EVERYTHING |
 | **TVA Tempad** — Loki/Deadpool replica prop | ⛔ NO LICENCE — [repo](https://github.com/NatGrayYes/TVA-Tempad) has none, and the prop is licensed IP as well | double-barred: no licence file and Marvel's design |
 | **Printable terrain** — turn real mountains into STL | [TouchTerrain](https://github.com/ChHarding/TouchTerrain_for_CAGEO) (tool) | pairs perfectly with NASA data — print actual geology |
@@ -41,7 +41,7 @@
 
 | What | Get it | Notes |
 |---|---|---|
-| **ambientCG texture dump** — 1,144 materials | ⚠ HUGE (8.7 GB) — [browse folders](https://github.com/PatrickJnr/cc0-texture-pack), don't one-click | compiled Source 2 `.vtex_c`/`.vmat_c` (2,797 + 1,144 files), not openable photos — needs Source 2 tools, not Blender or Illustrator. Assets are CC0 ambientCG; repo has no licence file |
+| **ambientCG texture dump** — 1,144 materials | ⚠ HUGE (8.7 GB) — [browse folders](https://github.com/PatrickJnr/cc0-texture-pack), don't one-click | compiled Source 2 `.vtex_c`/`.vmat_c` (2,797 + 1,144 files), not openable photos — needs Source 2 tools, not Blender or Illustrator. CC0 1.0 declared in its README and credited to ambientCG (no LICENSE file), so the assets are cleared; the conversions are not the originals |
 | Bonus live source: the store's **Textures · Patterns/wallpapers** shelf | [store](https://gbs-2805.github.io/asset-ghost/) | topic:wallpaper + topic:patterns searches |
 
 *Straight talk — PSD mockups & grunge overlay packs live off GitHub. The good free ones:*

@@ -79,10 +79,11 @@ ITEMS = [
     },
 ]
 
-# Marked one-click in GRAB-LIST, left out here because no licence file exists in
-# the repo root, so rule 2 bars them: LuwuDynamics/xgoduck_hardware,
-# NatGrayYes/TVA-Tempad (also a licensed-IP prop), nidorx/matcaps, and
-# Rakurri/rakurri-brush-set-for-blender.
+# Marked NO LICENCE in GRAB-LIST, so rule 2 bars them: NatGrayYes/TVA-Tempad
+# (also a licensed-IP prop), nidorx/matcaps (its README names no licence), and
+# Rakurri/rakurri-brush-set-for-blender. LuwuDynamics/xgoduck_hardware is not
+# here because its LICENSING.md grants CC BY-NC-SA 4.0 for non-commercial use
+# only; add a row if you want its 98 STLs in the vault.
 
 # picker pages, not files - no stable URL to fetch
 MANUAL = [
