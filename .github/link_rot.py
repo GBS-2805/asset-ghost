@@ -287,7 +287,9 @@ def publish(body, dead, wobbly, huge, token):
         if wobbly:
             note += f" ({len(wobbly)} still unverifiable — see the body)"
         api(f"/repos/{repo}/issues/{number}/comments", token, "POST", {"body": note + "."})
-        api(f"/repos/{repo}/issues/{number}", token, "PATCH", {"state": "closed"})
+        # leave the closed issue reading all-clear, not last week's findings
+        api(f"/repos/{repo}/issues/{number}", token, "PATCH",
+            {"state": "closed", "title": "Link-rot: all clear", "body": body})
         print(f"closed #{number}: all clear", flush=True)
         return 0
 
