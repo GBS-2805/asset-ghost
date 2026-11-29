@@ -1,15 +1,17 @@
 name: Link-rot watchdog
 
-# Weekly. Reads the two link lists and never writes them: the lists stay the
-# catalogue, this only reports. One issue, labelled link-rot, naming what died
-# and any one-click repo that has grown past the HUGE mark — updated in place
-# each week, closed when nothing is dead and nothing is too big.
-# By hand: Actions -> Link-rot watchdog -> Run workflow.
+# PAUSED 2026-11-29. The weekly cron is commented out below, so nothing runs on
+# its own; Actions -> Link-rot watchdog -> Run workflow still checks by hand.
+# Reads the link lists and never writes them: the lists stay the catalogue,
+# this only reports. One issue, labelled link-rot, naming what died and any
+# one-click repo that has grown past the HUGE mark — updated in place each
+# week, closed when nothing is dead and nothing is too big.
 
 on:
-  schedule:
-    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
-  workflow_dispatch:
+  workflow_dispatch: # by hand: Actions -> Link-rot watchdog -> Run workflow
+  # The weekly run is switched off. Uncomment both lines to bring it back:
+  # schedule:
+  #   - cron: "17 6 * * 1" # Mondays, 06:17 UTC
 
 permissions:
   contents: read # never edits a file
