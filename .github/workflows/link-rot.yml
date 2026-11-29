@@ -1,0 +1,34 @@
+name: Link-rot watchdog
+
+# Weekly. Reads the two link lists and never writes them: the lists stay the
+# catalogue, this only reports. One issue, labelled link-rot, naming what died
+# and any one-click repo that has grown past the HUGE mark — updated in place
+# each week, closed when nothing is dead and nothing is too big.
+# By hand: Actions -> Link-rot watchdog -> Run workflow.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read # never edits a file
+  issues: write # the whole point
+
+concurrency:
+  group: link-rot
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check every link
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/link_rot.py
