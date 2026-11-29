@@ -36,7 +36,7 @@ function Show-Folder {
     param([string]$Path, [string]$ShelfPath)
 
     $files = @(Get-ChildItem $Path -File -Force -ErrorAction SilentlyContinue |
-               Where-Object { $_.FullName -notmatch '\\.stversions\\' })
+               Where-Object { $_.FullName -notmatch '[/\\]\.stversions[/\\]' })
     if ($files.Count -gt 0) {
         $rel = if ($Path -eq $ShelfPath) { '.' } else { $Path.Substring($ShelfPath.Length + 1) }
         $sum = ($files | Measure-Object Length -Sum).Sum
@@ -44,7 +44,8 @@ function Show-Folder {
         $script:grandFiles += $files.Count
         $script:grandBytes += $sum
     }
-    foreach ($d in Get-ChildItem $Path -Directory -Force -ErrorAction SilentlyContinue | Sort-Object Name) {
+    foreach ($d in Get-ChildItem $Path -Directory -Force -ErrorAction SilentlyContinue |
+             Where-Object { $_.Name -ne '.stversions' } | Sort-Object Name) {
         Show-Folder -Path $d.FullName -ShelfPath $ShelfPath
     }
 }
