@@ -10,6 +10,8 @@ inside the shelf, its file count and its size - which is the same shape as a
 line in 00_admin/LICENSES.md, so the two can be read side by side. At the end
 it also reads that ledger and names the folders on disk with no line, the lines
 with nothing on disk, and the lines whose stated file count no longer matches.
+A line that names a shelf folder instead of a set inside it is ignored and named
+- it would otherwise cover every folder under that shelf and hide new ones.
 
 Lines still waiting in 00_admin/LAPTOP-QUEUE.md count as logged, so a run on the
 laptop does not report the assets it queued itself - only the ones nobody has
@@ -130,11 +132,20 @@ if (-not (Test-Path $ledgerPath)) {
         return $Path
     }
 
-    $rows = @($lines | ForEach-Object {
-        $t = Resolve-Target $_.Name $_.Path
+    # A name that is a shelf folder (10_fonts/sans/) resolves to the shelf itself
+    # and would cover every folder under it, hiding whatever is added next. Those
+    # lines cover nothing and are reported instead.
+    $broad = @()
+    $rows  = @()
+    foreach ($l in $lines) {
+        $t = Resolve-Target $l.Name $l.Path
+        if (Test-SameOrUnder $l.Path $t) {
+            $broad += [pscustomobject]@{ Name = $l.Name; Target = $t; From = 'LICENSES.md' }
+            continue
+        }
         $hit = @($script:diskFolders | Where-Object { Test-SameOrUnder $_ $t }).Count -gt 0
-        [pscustomobject]@{ Name = $_.Name; Path = $_.Path; Target = $t; OnDisk = $hit; Expected = $_.Expected }
-    })
+        $rows += [pscustomobject]@{ Name = $l.Name; Path = $l.Path; Target = $t; OnDisk = $hit; Expected = $l.Expected }
+    }
 
     # lines the laptop queued but could not append: they are written down, just
     # not here yet, so they count as logged for this run
@@ -143,11 +154,16 @@ if (-not (Test-Path $ledgerPath)) {
     if (Test-Path $queuePath) {
         $queued = @((Get-AssetLines $queuePath -Section 'Waiting').Lines)
     }
-    $queuedRows = @($queued | ForEach-Object {
-        $t = Resolve-Target $_.Name $_.Path
+    $queuedRows = @()
+    foreach ($q in $queued) {
+        $t = Resolve-Target $q.Name $q.Path
+        if (Test-SameOrUnder $q.Path $t) {
+            $broad += [pscustomobject]@{ Name = $q.Name; Target = $t; From = 'LAPTOP-QUEUE.md' }
+            continue
+        }
         $hit = @($script:diskFolders | Where-Object { Test-SameOrUnder $_ $t }).Count -gt 0
-        [pscustomobject]@{ Name = $_.Name; Target = $t; OnDisk = $hit }
-    })
+        $queuedRows += [pscustomobject]@{ Name = $q.Name; Target = $t; OnDisk = $hit }
+    }
     $logged = @($rows | Where-Object { $_.OnDisk }) + @($queuedRows | Where-Object { $_.OnDisk })
 
     $unlogged  = @($script:diskFolders | Where-Object {
@@ -175,7 +191,7 @@ if (-not (Test-Path $ledgerPath)) {
     if ($counted = @($rows | Where-Object { $null -ne $_.Expected }).Count) { $head += ", $counted with a file count" }
     if ($queued.Count) { $head += ", $($queued.Count) still queued in LAPTOP-QUEUE.md" }
     Write-Host $head
-    if (-not $unlogged.Count -and -not $unmatched.Count -and -not $miscounts.Count) {
+    if (-not $unlogged.Count -and -not $unmatched.Count -and -not $miscounts.Count -and -not $broad.Count) {
         Write-Host '  every folder on disk has a line, and every line has files.' -ForegroundColor Green
     }
     if ($unlogged.Count) {
@@ -190,6 +206,13 @@ if (-not (Test-Path $ledgerPath)) {
         Write-Host '  COUNT DIFFERS from the line - a branch archive moves on, or the set was pruned:' -ForegroundColor Yellow
         foreach ($m in $miscounts) {
             Write-Host ('    {0}  ->  {1}: line says {2}, disk has {3}' -f $m.Name, $m.Target, $m.Expected, $m.Actual)
+        }
+    }
+    if ($broad.Count) {
+        Write-Host '  LINE IGNORED, IT NAMES A WHOLE SHELF - put the set in the name, e.g. Inter-4.1/:' -ForegroundColor Yellow
+        foreach ($b in ($broad | Sort-Object From, Target)) {
+            $label = if ($b.Name) { $b.Name } else { '(no name)' }
+            Write-Host ('    {0}  ({1})  ->  {2}' -f $label, $b.From, $b.Target)
         }
     }
     Write-Host ''
