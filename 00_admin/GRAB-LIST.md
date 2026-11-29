@@ -76,7 +76,7 @@
 
 | What | Get it | Notes |
 |---|---|---|
-| **Carbon Design Kit** — complete `.fig` UI library (IBM, Apache license) | [⬇ one-click ZIP (400 MB)](https://github.com/carbon-design-system/carbon-design-kit/archive/refs/heads/master.zip) | unzip → open the `.fig` in Figma. Educational gold |
+| **Carbon Design Kit** — IBM's Carbon UI library as Sketch files (Apache-2.0) | [⬇ one-click ZIP (524 MB)](https://github.com/carbon-design-system/carbon-design-kit/archive/refs/heads/master.zip) | 65 `.sketch` files and 8 `.sketchpalette` — no `.fig` anywhere in it: unzip, then in Figma use File → Import, which opens Sketch. Educational gold |
 
 ## 🖌 VECTOR (opens clean in Illustrator)
 
