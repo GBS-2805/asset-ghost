@@ -1,0 +1,88 @@
+name: apply-fixes
+
+# One-shot: fixes the three things the link-rot watchdog found and keeps .github
+# out of the synced vault. Removes itself in a second commit.
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch the four files
+        run: |
+          cat > /tmp/apply_fixes.py <<'FIXES_PY'
+          #!/usr/bin/env python3
+          """Fix the three things the link-rot watchdog found, and keep .github out of the vault."""
+          from pathlib import Path
+
+
+          def patch(path, old, new, why):
+              p = Path(path)
+              text = p.read_text(encoding="utf-8")
+              assert text.count(old) == 1, f"{why}: anchor found {text.count(old)}x in {path}"
+              p.write_text(text.replace(old, new), encoding="utf-8")
+              print(f"patched {path} ({why})")
+
+
+          # 1. squircley.app stopped resolving; Haikei does the same job — organic SVG
+          #    shapes, no account — and answers.
+          patch(
+              "00_admin/SOURCES.md",
+              "- [Blobmaker](https://www.blobmaker.app/) / [Squircley](https://squircley.app/) "
+              "— instant organic SVG shapes",
+              "- [Blobmaker](https://www.blobmaker.app/) / [Haikei](https://haikei.app/) "
+              "— instant organic SVG shapes, blobs to waves",
+              "squircley -> haikei",
+          )
+
+          # 2. the sticker mockup repo is alive; its default branch is master, so the
+          #    main.zip the list points at 404s.
+          patch(
+              "00_admin/GRAB-LIST.md",
+              "https://github.com/dennisreimers/sticker-mockup-freebie/archive/refs/heads/main.zip",
+              "https://github.com/dennisreimers/sticker-mockup-freebie/archive/refs/heads/master.zip",
+              "sticker mockup branch",
+          )
+
+          # 3. FreeCAD-library is 5.6 GB now, so it stops being one-click and becomes
+          #    browse-and-take like the other HUGE repos.
+          patch(
+              "00_admin/GRAB-LIST.md",
+              "| **FreeCAD parts library** — bolts, gears, electronics, furniture, architectural pieces | "
+              "[⬇ one-click ZIP](https://github.com/FreeCAD/FreeCAD-library/archive/refs/heads/master.zip) |",
+              "| **FreeCAD parts library** — bolts, gears, electronics, furniture, architectural pieces | "
+              "⚠ HUGE (5.6 GB) — [browse folders](https://github.com/FreeCAD/FreeCAD-library) "
+              "and take single STEP/FCStd files |",
+              "freecad off one-click",
+          )
+
+          # 4. .github holds the watchdog; it belongs to GitHub, not to the synced vault.
+          patch(
+              ".stignore",
+              ".git\n.stversions\n",
+              ".git\n"
+              "// The repo's own hidden folder (the weekly link-rot watchdog). It belongs to\n"
+              "// GitHub, not to the vault, so neither machine needs it in the synced tree.\n"
+              ".github\n"
+              ".stversions\n",
+              ".github ignored",
+          )
+          FIXES_PY
+          python3 /tmp/apply_fixes.py
+
+      - name: Commit, then remove this scaffolding
+        run: |
+          git config user.name store-bot
+          git config user.email store-bot@users.noreply.github.com
+          git add -A
+          git commit -q -m "Fix the three link-rot findings and keep .github out of the vault"
+          git rm -q .github/workflows/apply-fixes.yml
+          git commit -q -m "Remove the one-shot fix scaffolding"
+          git push origin HEAD:main
