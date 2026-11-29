@@ -7,10 +7,10 @@
 ## How to read the marks
 
 - **⬇ one-click** — Download ZIP is fine; the whole thing belongs in the vault.
-- **⚠ HUGE** — do not Download ZIP. Open the folder tree and take the handful of files you need; the rest is 1–9 GB you will never open.
+- **⚠ HUGE** — do not Download ZIP. Open the folder tree and take the handful of files you need; the rest is bulk you will never open.
 - **⛔ NO LICENCE** — no licence file in the repo root, so it never enters the vault (README rule 2). Kept here so the same suggestion is not made twice.
 
-**Repos, sizes and star counts checked on 2026-11-28; licences re-checked on 2026-11-29.** Sizes are approximate and grow with every release — look before one-clicking anything marked HUGE.
+**Repos, sizes and star counts checked on 2026-11-28; licences, sizes and file counts re-checked on 2026-11-29.** Sizes are approximate and grow with every release — look before one-clicking anything marked HUGE.
 
 ---
 
@@ -27,8 +27,8 @@
 | What | Get it | Notes |
 |---|---|---|
 | **NASA 3D models** — 342 real spacecraft/tool scans (STL) | ⚠ HUGE (5 GB) — [browse folders](https://github.com/nasa/NASA-3D-Resources) | reference the real thing — rovers, engines, tools |
-| **PAROL6 desktop robot arm** — printable 6-axis robot | [⬇ one-click ZIP](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/archive/refs/heads/main.zip) — 47 files | 3.5k★, real moving robot, serious flex |
-| **Robot duck** — printable biped walker | ⛔ NO LICENCE — [repo](https://github.com/LuwuDynamics/xgoduck_hardware) has none | 2k★ and 102 files, but nothing enters the vault without a licence |
+| **PAROL6 desktop robot arm** — printable 6-axis robot | ⚠ HUGE (133 MB zip, 327 MB unpacked) — [browse `STL/`](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/tree/main/STL) and take the parts you print | 3.5k★, real moving robot, serious flex. Only 45 of the zip's 7,862 files are STL; the rest is firmware, BOM and docs |
+| **Robot duck** — printable biped walker | ⛔ NO LICENCE — [repo](https://github.com/LuwuDynamics/xgoduck_hardware) has none | 2k★ and 191 files, 98 of them STL — but nothing enters the vault without a licence |
 | **Gridfinity extended** — the legendary modular storage bins | [⬇ one-click ZIP](https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip) | print an organized drawer system for EVERYTHING |
 | **TVA Tempad** — Loki/Deadpool replica prop | ⛔ NO LICENCE — [repo](https://github.com/NatGrayYes/TVA-Tempad) has none, and the prop is licensed IP as well | double-barred: no licence file and Marvel's design |
 | **Printable terrain** — turn real mountains into STL | [TouchTerrain](https://github.com/ChHarding/TouchTerrain_for_CAGEO) (tool) | pairs perfectly with NASA data — print actual geology |
@@ -41,7 +41,7 @@
 
 | What | Get it | Notes |
 |---|---|---|
-| **CC0 texture dump** — 1,144 photo textures | ⚠ HUGE (9 GB) — [browse folders](https://github.com/PatrickJnr/cc0-texture-pack) and cherry-pick, don't one-click | CC0 — safe commercially |
+| **ambientCG texture dump** — 1,144 materials | ⚠ HUGE (8.7 GB) — [browse folders](https://github.com/PatrickJnr/cc0-texture-pack), don't one-click | compiled Source 2 `.vtex_c`/`.vmat_c` (2,797 + 1,144 files), not openable photos — needs Source 2 tools, not Blender or Illustrator. Assets are CC0 ambientCG; repo has no licence file |
 | Bonus live source: the store's **Textures · Patterns/wallpapers** shelf | [store](https://gbs-2805.github.io/asset-ghost/) | topic:wallpaper + topic:patterns searches |
 
 *Straight talk — PSD mockups & grunge overlay packs live off GitHub. The good free ones:*
@@ -82,8 +82,8 @@
 
 | What | Get it | Notes |
 |---|---|---|
-| **SuperTinyIcons** — 950+ crafted SVG brand icons (strict QC, <1KB each) | [⬇ one-click ZIP](https://github.com/edent/SuperTinyIcons/archive/refs/heads/master.zip) | 15k★ — insanely clean vector work |
-| Brand logos as SVG (technical original outlines) | [⬇ one-click ZIP (69 MB)](https://github.com/simple-icons/simple-icons/archive/refs/heads/develop.zip) | logo usage rules per brand |
+| **SuperTinyIcons** — 479 crafted SVG brand icons (strict QC, under 1 KB each) | [⬇ one-click ZIP](https://github.com/edent/SuperTinyIcons/archive/refs/heads/master.zip) | 15k★ — insanely clean vector work |
+| Brand logos as SVG (technical original outlines) | [⬇ one-click ZIP (3.2 MB)](https://github.com/simple-icons/simple-icons/archive/refs/heads/develop.zip) | logo usage rules per brand |
 
 ## 🔤 FONTS (OFL — modifiable, redistributable)
 

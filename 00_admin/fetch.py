@@ -58,7 +58,6 @@ ITEMS = [
     },
     # the rest of GRAB-LIST that is one click and has a licence file
     {
-        # licence file is present but non-standard: read it before filing
         "name": "SuperTinyIcons",
         "url": "https://github.com/edent/SuperTinyIcons/archive/refs/heads/master.zip",
         "shelf": "20_vector/logos",
@@ -72,11 +71,6 @@ ITEMS = [
         "name": "PSD sticker mockup",
         "url": "https://github.com/dennisreimers/sticker-mockup-freebie/archive/refs/heads/master.zip",
         "shelf": "40_raster/mockups",
-    },
-    {
-        "name": "PAROL6 robot arm",
-        "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/archive/refs/heads/main.zip",
-        "shelf": "60_cad/step-library",
     },
     {
         "name": "Gridfinity extended",
@@ -98,6 +92,8 @@ MANUAL = [
      "url": "https://ambientcg.com/"},
     {"name": "Poly Haven HDRI, 1K-2K studio", "shelf": "50_blender/hdri",
      "url": "https://polyhaven.com/hdris"},
+    {"name": "PAROL6 robot arm, STL folder", "shelf": "60_cad/step-library",
+     "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/tree/main/STL"},
 ]
 
 CHUNK = 1 << 20  # 1 MiB
