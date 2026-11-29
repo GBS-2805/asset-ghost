@@ -10,7 +10,11 @@ inside the shelf, its file count and its size - which is the same shape as a
 line in 00_admin/LICENSES.md, so the two can be read side by side. At the end
 it also reads that ledger and names the folders on disk with no line, the lines
 with nothing on disk, and the lines whose stated file count no longer matches.
-Run it after the weekly cleanup, before the shelf spot-check.
+
+Lines still waiting in 00_admin/LAPTOP-QUEUE.md count as logged, so a run on the
+laptop does not report the assets it queued itself - only the ones nobody has
+written down anywhere. Run it after the weekly cleanup, before the shelf
+spot-check.
 
 The vault root is the folder this script's parent (00_admin) sits in, so it
 works on either machine. -Root points it somewhere else, -Shelf limits it to
@@ -75,6 +79,36 @@ foreach ($name in $shelves) {
     Write-Host ''
 }
 
+# ---- reading the ledger and the laptop queue ---------------------------------
+
+function Get-AssetLines {
+    param([string]$Path, [string]$Section = '')
+    $found  = @()
+    $skip   = 0
+    $struck = 0
+    $inSection = ($Section -eq '')
+    foreach ($raw in Get-Content $Path -Encoding UTF8) {
+        if ($Section -and $raw -match '^##\s+') {
+            $inSection = $raw -match ('^##\s+' + [regex]::Escape($Section) + '\s*$')
+            continue
+        }
+        if (-not $inSection) { continue }
+        if ($raw -notmatch '^\s*-\s') { continue }
+        if ($raw -match '^\s*-\s_') { $skip++; continue }                # the italic example / "nothing waiting"
+        if ($raw -match '^\s*-\s~~') { $struck++; continue }              # retired on purpose
+        $fields = (($raw -replace '^\s*-\s', '') -split '\s+\u2014\s+')
+        if ($fields.Count -lt 2) { continue }
+        $name = $fields[0].Trim()
+        $assetPath = $fields[1].Trim().TrimEnd('/')
+        if ($assetPath -notmatch '^\d\d_') { continue }                   # not an asset line
+        if ($shelves -notcontains ($assetPath -split '/')[0]) { continue }  # -Shelf narrowed the run
+        $expected = $null
+        if ($name -match '\(([0-9][0-9,]*)\s+files?\b') { $expected = [int]($matches[1] -replace ',', '') }
+        $found += [pscustomobject]@{ Name = $name; Path = $assetPath; Expected = $expected }
+    }
+    return [pscustomobject]@{ Lines = $found; Skipped = $skip; Struck = $struck }
+}
+
 # ---- ledger check: 00_admin/LICENSES.md against what is on disk -------------
 
 $ledgerPath = Join-Path (Join-Path $Root '00_admin') 'LICENSES.md'
@@ -82,23 +116,10 @@ if (-not (Test-Path $ledgerPath)) {
     Write-Host 'No 00_admin\LICENSES.md here, so nothing to compare against.' -ForegroundColor Yellow
     Write-Host ''
 } else {
-    $lines = @()
-    $skipped = 0
-    $struck = 0
-    foreach ($raw in Get-Content $ledgerPath -Encoding UTF8) {
-        if ($raw -notmatch '^\s*-\s') { continue }
-        if ($raw -match '^\s*-\s_') { $skipped++; continue }              # the italic example
-        if ($raw -match '^\s*-\s~~') { $struck++; continue }              # retired on purpose
-        $fields = (($raw -replace '^\s*-\s', '') -split '\s+\u2014\s+')
-        if ($fields.Count -lt 2) { continue }
-        $name = $fields[0].Trim()
-        $path = $fields[1].Trim().TrimEnd('/')
-        if ($path -notmatch '^\d\d_') { continue }                        # not an asset line
-        if ($shelves -notcontains ($path -split '/')[0]) { continue }     # -Shelf narrowed the run
-        $expected = $null
-        if ($name -match '\(([0-9][0-9,]*)\s+files?\b') { $expected = [int]($matches[1] -replace ',', '') }
-        $lines += [pscustomobject]@{ Name = $name; Path = $path; Expected = $expected }
-    }
+    $parsed   = Get-AssetLines $ledgerPath
+    $lines    = @($parsed.Lines)
+    $skipped  = $parsed.Skipped
+    $struck   = $parsed.Struck
 
     function Resolve-Target {
         param([string]$Name, [string]$Path)
@@ -115,9 +136,23 @@ if (-not (Test-Path $ledgerPath)) {
         [pscustomobject]@{ Name = $_.Name; Path = $_.Path; Target = $t; OnDisk = $hit; Expected = $_.Expected }
     })
 
+    # lines the laptop queued but could not append: they are written down, just
+    # not here yet, so they count as logged for this run
+    $queuePath = Join-Path (Join-Path $Root '00_admin') 'LAPTOP-QUEUE.md'
+    $queued = @()
+    if (Test-Path $queuePath) {
+        $queued = @((Get-AssetLines $queuePath -Section 'Waiting').Lines)
+    }
+    $queuedRows = @($queued | ForEach-Object {
+        $t = Resolve-Target $_.Name $_.Path
+        $hit = @($script:diskFolders | Where-Object { Test-SameOrUnder $_ $t }).Count -gt 0
+        [pscustomobject]@{ Name = $_.Name; Target = $t; OnDisk = $hit }
+    })
+    $logged = @($rows | Where-Object { $_.OnDisk }) + @($queuedRows | Where-Object { $_.OnDisk })
+
     $unlogged  = @($script:diskFolders | Where-Object {
         $d = $_
-        @($rows | Where-Object { $_.OnDisk -and ((Test-SameOrUnder $d $_.Target) -or (Test-SameOrUnder $_.Target $d)) }).Count -eq 0
+        @($logged | Where-Object { (Test-SameOrUnder $d $_.Target) -or (Test-SameOrUnder $_.Target $d) }).Count -eq 0
     })
     $unmatched = @($rows | Where-Object { -not $_.OnDisk })
 
@@ -138,6 +173,7 @@ if (-not (Test-Path $ledgerPath)) {
     if ($skipped) { $head += ", $skipped example" }
     if ($struck)  { $head += ", $struck struck out" }
     if ($counted = @($rows | Where-Object { $null -ne $_.Expected }).Count) { $head += ", $counted with a file count" }
+    if ($queued.Count) { $head += ", $($queued.Count) still queued in LAPTOP-QUEUE.md" }
     Write-Host $head
     if (-not $unlogged.Count -and -not $unmatched.Count -and -not $miscounts.Count) {
         Write-Host '  every folder on disk has a line, and every line has files.' -ForegroundColor Green
