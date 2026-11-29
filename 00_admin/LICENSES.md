@@ -24,8 +24,12 @@ One line per asset. No licence line = the file does not belong in the vault.
 
 ## Keeping it honest
 
-This file is the record. Nothing generates from it and nothing checks it, so
-these are the three habits that keep it true:
+This file is the record. Nothing generates from it, and the one thing that
+checks it is `00_admin/shelf-audit.ps1`: each run compares these lines with the
+folders on disk and names a folder with no line, a line with nothing on disk,
+and a line whose stated file count no longer matches. So the counts are checked
+automatically — a set that gains or loses files is a line to update, not one to
+leave. These three habits do the rest:
 
 - every asset in the folder has a line here
 - every line here points at a file that is actually in the folder
