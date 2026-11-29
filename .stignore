@@ -4,6 +4,9 @@
 // vault. The .git line is only a safety net in case you ever put a clone here;
 // syncing a .git directory corrupts it, so it stays excluded either way.
 .git
+// The repo's own hidden folder (the weekly link-rot watchdog). It belongs to
+// GitHub, not to the vault, so neither machine needs it in the synced tree.
+.github
 .stversions
 .stfolder
 .stignore

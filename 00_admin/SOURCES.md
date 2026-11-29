@@ -29,7 +29,7 @@ _Star counts, free tiers and "active/abandoned" notes were checked on **2026-11-
 - [Google Fonts](https://fonts.google.com/) — OFL library
 - [Fontpair](https://www.fontpair.co/) — pairing ideas
 - [The Mockup Club](https://themockup.club/) — free mockups (PS/Sketch/Figma/XD)
-- [Blobmaker](https://www.blobmaker.app/) / [Squircley](https://squircley.app/) — instant organic SVG shapes
+- [Blobmaker](https://www.blobmaker.app/) / [Haikei](https://haikei.app/) — instant organic SVG shapes, blobs to waves
 - [Lummi](https://www.lummi.ai/) — AI-free-licensed stock images/illustrations
 - Print: paper stock test + bleed templates belong in `70_poster/print-presets/`
 
