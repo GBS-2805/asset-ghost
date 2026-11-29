@@ -1,0 +1,109 @@
+name: apply-first-ten
+
+# One-shot: puts 00_admin/FIRST-TEN.md under the watchdog. Removes itself in a second commit.
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch the watchdog
+        run: |
+          cat > /tmp/apply_first_ten.py <<'FIRST_TEN_PY'
+          #!/usr/bin/env python3
+          """Put 00_admin/FIRST-TEN.md under the watchdog, and stop hard-coding two list names."""
+          from pathlib import Path
+
+          PATH = ".github/link_rot.py"
+          text = Path(PATH).read_text(encoding="utf-8")
+
+
+          def sub(old, new, why):
+              global text
+              assert text.count(old) == 1, f"{why}: anchor found {text.count(old)}x"
+              text = text.replace(old, new)
+              print(f"patched ({why})")
+
+
+          sub(
+              '"""Link-rot watchdog for the vault\'s two link lists.\n'
+              "\n"
+              "Reads 00_admin/SOURCES.md and 00_admin/GRAB-LIST.md, checks every http(s) URL in\n"
+              "them, and puts the result on ONE GitHub issue:",
+              '"""Link-rot watchdog for the vault\'s link lists.\n'
+              "\n"
+              "Reads 00_admin/SOURCES.md, 00_admin/GRAB-LIST.md and 00_admin/FIRST-TEN.md,\n"
+              "checks every http(s) URL in them, and puts the result on ONE GitHub issue:",
+              "docstring",
+          )
+
+          sub(
+              'LISTS = ("00_admin/SOURCES.md", "00_admin/GRAB-LIST.md")',
+              "LISTS = (\n"
+              "    \"00_admin/SOURCES.md\",\n"
+              "    \"00_admin/GRAB-LIST.md\",\n"
+              "    \"00_admin/FIRST-TEN.md\",\n"
+              ")",
+              "LISTS",
+          )
+
+          sub(
+              '    """Every distinct URL in the two lists, in the order the lists mention them."""',
+              '    """Every distinct URL in the lists, in the order the lists mention them."""',
+              "read_links docstring",
+          )
+
+          sub(
+              "    out = [\n"
+              "        marker,\n"
+              '        f"Checked **{len(links)} links** in `00_admin/SOURCES.md` and "\n'
+              '        f"`00_admin/GRAB-LIST.md` on **{stamp}** — {len(dead)} dead, "\n'
+              '        f"{len(wobbly)} unverifiable, {len(huge)} grown past the HUGE mark.",\n'
+              '        "",\n'
+              '        "_Nothing in either list was changed. This issue is the to-do list; the "\n'
+              '        "lists stay the catalogue._",\n'
+              '        "",\n'
+              "    ]",
+              "    where = \", \".join(f\"`{path}`\" for path in LISTS)\n"
+              "    out = [\n"
+              "        marker,\n"
+              '        f"Checked **{len(links)} links** in {where} on **{stamp}** — "\n'
+              '        f"{len(dead)} dead, {len(wobbly)} unverifiable, "\n'
+              '        f"{len(huge)} grown past the HUGE mark.",\n'
+              '        "",\n'
+              '        "_Nothing in those lists was changed. This issue is the to-do list; the "\n'
+              '        "lists stay the catalogue._",\n'
+              '        "",\n'
+              "    ]",
+              "render intro",
+          )
+
+          sub(
+              '        out += ["", "`GRAB-LIST.md` says ⚠ HUGE = browse the folder tree and take the "',
+              '        out += ["", "The ⚠ HUGE rule: browse the folder tree and take the "',
+              "huge note",
+          )
+
+          Path(PATH).write_text(text, encoding="utf-8")
+          print("done")
+          FIRST_TEN_PY
+          python3 /tmp/apply_first_ten.py
+          python3 -m py_compile .github/link_rot.py
+          rm -rf .github/__pycache__
+
+      - name: Commit, then remove this scaffolding
+        run: |
+          git config user.name store-bot
+          git config user.email store-bot@users.noreply.github.com
+          git add -A
+          git commit -q -m "Check the first-ten download links weekly too"
+          git rm -q .github/workflows/apply-first-ten.yml
+          git commit -q -m "Remove the first-ten scaffolding"
+          git push origin HEAD:main
