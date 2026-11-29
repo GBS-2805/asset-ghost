@@ -40,7 +40,7 @@ The **[store page](https://gbs-2805.github.io/asset-ghost/)** is the front door:
 - `00_admin/SOURCES.md` — stores, kit pages, GitHub repos you buy/download from
 - `00_admin/FIRST-TEN.md` — the ten downloads to start the vault with, in order
 - `00_admin/fetch.py` — downloads first-ten and the licensed one-click extras straight into their shelves: `python 00_admin/fetch.py`, run from the vault folder
-- `00_admin/shelf-audit.ps1` — read-only: every folder in every shelf with its file count, to compare against this ledger. `powershell -ExecutionPolicy Bypass -File 00_admin\shelf-audit.ps1`
+- `00_admin/shelf-audit.ps1` — read-only: every folder in every shelf with its file count, plus an automatic check against this ledger — folders with no line, and lines with nothing on disk. `powershell -ExecutionPolicy Bypass -File 00_admin\shelf-audit.ps1`
 - `00_admin/WISHLIST.md` — future purchases/downloads with priority
 - `00_admin/LAPTOP-QUEUE.md` — ledger lines the laptop queued; the desktop appends them and clears the queue
 - `00_admin/SYNC.md` — how this one folder reaches both machines (Syncthing; no repo needed)
