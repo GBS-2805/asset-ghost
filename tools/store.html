@@ -167,6 +167,7 @@
     <div class="filters">
       <select id="lic" aria-label="License filter">
         <option value="">⚖ any license</option>
+        <option value="cc0-1.0">CC0-1.0 — public domain, no conditions (Kenney, Simple Icons)</option>
         <option value="mit">MIT — do anything</option>
         <option value="apache-2.0">Apache-2.0 — modify/distribute</option>
         <option value="bsd-3-clause">BSD-3</option>
@@ -176,7 +177,7 @@
         <option value="gpl-3.0">GPL-3.0 — share-alike</option>
         <option value="ofl-1.1">OFL — fonts</option>
       </select>
-      <label class="liconly" title="Hide repos whose license GitHub could not detect">
+      <label class="liconly" title="Hide repos where GitHub found no licence file at all (unclassified licence files are fine — read them)">
         <input type="checkbox" id="liconly" checked> licenses only
       </label>
       <select id="sort" aria-label="Sort results">
@@ -318,7 +319,7 @@ let state = {q:null, sort:"stars", page:1, total:0};
 let reqId = 0;
 let repoIndex = new Map();
 
-const esc = s => (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => (s||"").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;"}[c]));
 
 function lsKeys(prefix){
   const out = [];
@@ -525,7 +526,9 @@ function render(repos, append){
         ${r.language ? `<span class="pill">${esc(r.language)}</span>` : ""}
         ${r.license && r.license.spdx_id && r.license.spdx_id !== "NOASSERTION"
           ? `<span class="pill lic">⚖ ${esc(r.license.spdx_id)}</span>`
-          : `<span class="pill none-lic">⚖ no license</span>`}
+          : r.license && r.license.spdx_id === "NOASSERTION"
+            ? `<span class="pill none-lic" title="A licence file exists but GitHub could not classify it — open it and read the terms">⚖ licence unclassified</span>`
+            : `<span class="pill none-lic">⚖ no license</span>`}
       </div>
     </div>`).join("");
   if(append) grid.insertAdjacentHTML("beforeend", html); else grid.innerHTML = html;
