@@ -8,9 +8,9 @@
 
 - **⬇ one-click** — Download ZIP is fine; the whole thing belongs in the vault.
 - **⚠ HUGE** — do not Download ZIP. Open the folder tree and take the handful of files you need; the rest is 1–9 GB you will never open.
-- A repo with no licence file in its root is not downloadable, however good it looks.
+- **⛔ NO LICENCE** — no licence file in the repo root, so it never enters the vault (README rule 2). Kept here so the same suggestion is not made twice.
 
-**Repos, sizes and star counts checked on 2026-11-28.** Sizes are approximate and grow with every release — look before one-clicking anything marked HUGE.
+**Repos, sizes and star counts checked on 2026-11-28; licences re-checked on 2026-11-29.** Sizes are approximate and grow with every release — look before one-clicking anything marked HUGE.
 
 ---
 
@@ -28,9 +28,9 @@
 |---|---|---|
 | **NASA 3D models** — 342 real spacecraft/tool scans (STL) | ⚠ HUGE (5 GB) — [browse folders](https://github.com/nasa/NASA-3D-Resources) | reference the real thing — rovers, engines, tools |
 | **PAROL6 desktop robot arm** — printable 6-axis robot | [⬇ one-click ZIP](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/archive/refs/heads/main.zip) — 47 files | 3.5k★, real moving robot, serious flex |
-| **Robot duck** — printable biped walker | [⬇ one-click ZIP](https://github.com/LuwuDynamics/xgoduck_hardware/archive/refs/heads/master.zip) — 102 files | 2k★, builds into a walking robot |
+| **Robot duck** — printable biped walker | ⛔ NO LICENCE — [repo](https://github.com/LuwuDynamics/xgoduck_hardware) has none | 2k★ and 102 files, but nothing enters the vault without a licence |
 | **Gridfinity extended** — the legendary modular storage bins | [⬇ one-click ZIP](https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip) | print an organized drawer system for EVERYTHING |
-| **TVA Tempad** — Loki/Deadpool replica prop | [⬇ one-click ZIP](https://github.com/NatGrayYes/TVA-Tempad/archive/refs/heads/main.zip) | cosplay-grade prop, prints flat + electronics optional |
+| **TVA Tempad** — Loki/Deadpool replica prop | ⛔ NO LICENCE — [repo](https://github.com/NatGrayYes/TVA-Tempad) has none, and the prop is licensed IP as well | double-barred: no licence file and Marvel's design |
 | **Printable terrain** — turn real mountains into STL | [TouchTerrain](https://github.com/ChHarding/TouchTerrain_for_CAGEO) (tool) | pairs perfectly with NASA data — print actual geology |
 
 | **dotSCAD parametric art** — math-made printable sculptures/objects | [browse examples](https://github.com/JustinSDK/dotSCAD/tree/master/examples) | 937★ — chrome dino, crystal clusters, art pieces that print well |
@@ -58,7 +58,7 @@
 | What | Get it | Notes |
 |---|---|---|
 | **Fluent Emoji 3D** — 1,500+ glossy retro-3D renders (PNG/SVG) | [⬇ one-click ZIP](https://github.com/microsoft/fluentui-emoji/archive/refs/heads/main.zip) → `assets/*/3D` folders | MIT. Yes it's "emoji" — but the 3D style reads as stickers/decor, not chat icons |
-| **PSD sticker-freebie mockup** — one real open-source sticker mockup | [⬇ one-click ZIP](https://github.com/dennisreimers/sticker-mockup-freebie/archive/refs/heads/master.zip) | drop your art in the smart object |
+| **PSD sticker-freebie mockup** — royalty-free, not open source: the MIT file covers the repo, the asset itself forbids redistribution | [⬇ one-click ZIP (55 MB)](https://github.com/dennisreimers/sticker-mockup-freebie/archive/refs/heads/master.zip) | drop your art in the smart object. Fine for commercial work and fine in the vault, but never republish the file |
 | Dust/light-leak/torn-paper PNG overlays | [Pixabay](https://pixabay.com/images/search/overlay%20texture/) · [Pexels](https://www.pexels.com/search/light%20leak/) | free, no attribution required — search "dust overlay", "paper tear" |
 | Vinyl/sticker-sheet PSD mockups | [mockups-design.com](https://mockups-design.com/?s=sticker) · [Unblast](https://unblast.com/?s=sticker) | presentation: your art on die-cut stickers |
 
@@ -68,9 +68,9 @@
 
 | What | Get it | Notes |
 |---|---|---|
-| **1,024 matcaps** — instant materials | [⬇ one-click `1024.zip`](https://github.com/nidorx/matcaps/releases/download/v1.0/1024.zip) | drag the folder into Blender's matcap prefs |
+| **1,024 matcaps** — instant materials | ⛔ NO LICENCE — [repo](https://github.com/nidorx/matcaps) states no terms, so no `1024.zip` | matcaps are other people's renders until a licence says otherwise |
 | **Kenney assets, organized** — CC0 2D/3D/UI packs | [⬇ one-click ZIP](https://github.com/shorepine/kenney/archive/refs/heads/main.zip) | the beloved kenney.nl library in tidy folders · instant props/UI |
-| Sculpt brush set | [⬇ one-click ZIP (65 MB)](https://github.com/Rakurri/rakurri-brush-set-for-blender/archive/refs/heads/main.zip) | free stylized brushes |
+| Sculpt brush set | ⛔ NO LICENCE — [repo](https://github.com/Rakurri/rakurri-brush-set-for-blender) has none, so no ZIP | free to download is not a licence |
 
 ## 🧩 FIGMA
 
@@ -82,7 +82,7 @@
 
 | What | Get it | Notes |
 |---|---|---|
-| **SuperTinyIcons** — 950+ crafted SVG brand icons (strict QC, <1KB each) | [⬇ one-click ZIP](https://github.com/edent/SuperTinyIcons/archive/refs/heads/master.zip) | 15k★ — insanely clean vector work
+| **SuperTinyIcons** — 950+ crafted SVG brand icons (strict QC, <1KB each) | [⬇ one-click ZIP](https://github.com/edent/SuperTinyIcons/archive/refs/heads/master.zip) | 15k★ — insanely clean vector work |
 | Brand logos as SVG (technical original outlines) | [⬇ one-click ZIP (69 MB)](https://github.com/simple-icons/simple-icons/archive/refs/heads/develop.zip) | logo usage rules per brand |
 
 ## 🔤 FONTS (OFL — modifiable, redistributable)
