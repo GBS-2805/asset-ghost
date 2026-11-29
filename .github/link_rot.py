@@ -4,7 +4,7 @@
 Reads 00_admin/SOURCES.md, 00_admin/GRAB-LIST.md and 00_admin/FIRST-TEN.md,
 checks every http(s) URL in them, and puts the result on ONE GitHub issue:
 
-  * dead         - 404/410, or no answer twice in a row
+  * dead         - 404/410, or a name that no longer resolves
   * unverifiable - 401/403/429/5xx/timeout: a bot wall or a bad day, not proof of death
   * too big      - a repo behind a "one-click" link that has grown past the HUGE mark
 
@@ -108,8 +108,19 @@ def fetch(url, method):
             return resp.status
     except urllib.error.HTTPError as exc:
         return exc.code
-    except Exception as exc:  # DNS, TLS, timeout, reset, bad URL
-        return f"{type(exc).__name__}"
+    except urllib.error.URLError as exc:  # DNS, TLS, timeout, reset
+        return f"no answer ({exc.reason})"
+    except Exception as exc:  # bad URL, socket weirdness
+        return f"no answer ({type(exc).__name__})"
+
+
+DNS_MISS = ("Name or service not known", "nodename nor servname",
+            "getaddrinfo failed", "Errno -2", "Errno -5")
+
+
+def is_dns_death(status):
+    """A name that does not resolve is gone; a timeout is just a bad day."""
+    return any(token in status for token in DNS_MISS)
 
 
 def probe(url):
@@ -121,6 +132,11 @@ def probe(url):
     status = fetch(url, "HEAD")
     if isinstance(status, str) or status >= 400:
         again = fetch(url, "GET")
+        if not isinstance(again, str):
+            status = again
+    # three attempts before believing a timeout: GitHub's runners hiccup
+    if isinstance(status, str) and not is_dns_death(status):
+        again = fetch(url, "HEAD")
         if not isinstance(again, str):
             status = again
     return status
@@ -208,7 +224,10 @@ def check():
     for n, link in enumerate(links, 1):
         status = probe(link.url)
         if isinstance(status, str):
-            dead.append((link, f"no answer ({status})"))
+            if is_dns_death(status):
+                dead.append((link, status))
+            else:
+                wobbly.append((link, status))
         elif status in (404, 410):
             dead.append((link, str(status)))
         elif status >= 400 and status in WOBBLY_STATUS:
