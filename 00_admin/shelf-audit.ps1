@@ -8,9 +8,9 @@ Only Get-ChildItem / Measure-Object are used: nothing is created, moved,
 renamed or deleted. Every folder that holds files gets one line - its path
 inside the shelf, its file count and its size - which is the same shape as a
 line in 00_admin/LICENSES.md, so the two can be read side by side. At the end
-it also reads that ledger and names the folders on disk with no line, and the
-lines with nothing on disk. Run it after the weekly cleanup, before the shelf
-spot-check.
+it also reads that ledger and names the folders on disk with no line, the lines
+with nothing on disk, and the lines whose stated file count no longer matches.
+Run it after the weekly cleanup, before the shelf spot-check.
 
 The vault root is the folder this script's parent (00_admin) sits in, so it
 works on either machine. -Root points it somewhere else, -Shelf limits it to
@@ -42,6 +42,7 @@ if (-not (Test-Path (Join-Path $Root '10_fonts'))) {
 $script:grandFiles = 0
 $script:grandBytes = 0
 $script:diskFolders = @()   # root-relative paths, forward slashes, for the ledger check
+$script:diskCounts  = @{}   # same paths, lowercased, -> file count
 
 function Show-Folder {
     param([string]$Path, [string]$ShelfPath)
@@ -54,7 +55,9 @@ function Show-Folder {
         '  {0,-58} {1,7} files {2,10:N1} MB' -f $rel, $files.Count, ($sum / 1MB)
         $script:grandFiles += $files.Count
         $script:grandBytes += $sum
-        $script:diskFolders += ($Path.Substring($script:Root.Length + 1) -replace '\\', '/')
+        $relPath = $Path.Substring($script:Root.Length + 1) -replace '\\', '/'
+        $script:diskFolders += $relPath
+        $script:diskCounts[$relPath.ToLower()] = $files.Count
     }
     foreach ($d in Get-ChildItem $Path -Directory -Force -ErrorAction SilentlyContinue |
              Where-Object { $_.Name -ne '.stversions' } | Sort-Object Name) {
@@ -92,7 +95,9 @@ if (-not (Test-Path $ledgerPath)) {
         $path = $fields[1].Trim().TrimEnd('/')
         if ($path -notmatch '^\d\d_') { continue }                        # not an asset line
         if ($shelves -notcontains ($path -split '/')[0]) { continue }     # -Shelf narrowed the run
-        $lines += [pscustomobject]@{ Name = $name; Path = $path }
+        $expected = $null
+        if ($name -match '\(([0-9][0-9,]*)\s+files?\b') { $expected = [int]($matches[1] -replace ',', '') }
+        $lines += [pscustomobject]@{ Name = $name; Path = $path; Expected = $expected }
     }
 
     function Resolve-Target {
@@ -107,16 +112,8 @@ if (-not (Test-Path $ledgerPath)) {
     $rows = @($lines | ForEach-Object {
         $t = Resolve-Target $_.Name $_.Path
         $hit = @($script:diskFolders | Where-Object { Test-SameOrUnder $_ $t }).Count -gt 0
-        [pscustomobject]@{ Name = $_.Name; Path = $_.Path; Target = $t; OnDisk = $hit }
+        [pscustomobject]@{ Name = $_.Name; Path = $_.Path; Target = $t; OnDisk = $hit; Expected = $_.Expected }
     })
-
-    # A zip that unpacks flat (Inter) leaves files directly in the shelf folder:
-    # trust that only when no other line in that same folder still has its set.
-    foreach ($r in @($rows | Where-Object { -not $_.OnDisk })) {
-        $siblingHasSet = @($rows | Where-Object { (Test-SameOrUnder $_.Path $r.Path) -and $_.OnDisk }).Count -gt 0
-        $pathHasFiles  = @($script:diskFolders | Where-Object { Test-SameOrUnder $_ $r.Path }).Count -gt 0
-        if (-not $siblingHasSet -and $pathHasFiles) { $r.Target = $r.Path; $r.OnDisk = $true }
-    }
 
     $unlogged  = @($script:diskFolders | Where-Object {
         $d = $_
@@ -124,12 +121,25 @@ if (-not (Test-Path $ledgerPath)) {
     })
     $unmatched = @($rows | Where-Object { -not $_.OnDisk })
 
+    $miscounts = @()
+    foreach ($r in @($rows | Where-Object { $_.OnDisk })) {
+        if ($null -eq $r.Expected) { continue }
+        $actual = 0
+        foreach ($d in $script:diskFolders) {
+            if (Test-SameOrUnder $d $r.Target) { $actual += $script:diskCounts[$d.ToLower()] }
+        }
+        if ($actual -ne $r.Expected) {
+            $miscounts += [pscustomobject]@{ Name = $r.Name; Target = $r.Target; Expected = $r.Expected; Actual = $actual }
+        }
+    }
+
     Write-Host '== ledger check (00_admin/LICENSES.md) =='
     $head = '{0} asset line(s)' -f $rows.Count
     if ($skipped) { $head += ", $skipped example" }
     if ($struck)  { $head += ", $struck struck out" }
+    if ($counted = @($rows | Where-Object { $null -ne $_.Expected }).Count) { $head += ", $counted with a file count" }
     Write-Host $head
-    if (-not $unlogged.Count -and -not $unmatched.Count) {
+    if (-not $unlogged.Count -and -not $unmatched.Count -and -not $miscounts.Count) {
         Write-Host '  every folder on disk has a line, and every line has files.' -ForegroundColor Green
     }
     if ($unlogged.Count) {
@@ -139,6 +149,12 @@ if (-not (Test-Path $ledgerPath)) {
     if ($unmatched.Count) {
         Write-Host '  LEDGER LINE, NOTHING ON DISK - strike the line out or fetch it again:' -ForegroundColor Yellow
         foreach ($t in $unmatched) { Write-Host ('    {0}  ->  {1}' -f $t.Name, $t.Target) }
+    }
+    if ($miscounts.Count) {
+        Write-Host '  COUNT DIFFERS from the line - a branch archive moves on, or the set was pruned:' -ForegroundColor Yellow
+        foreach ($m in $miscounts) {
+            Write-Host ('    {0}  ->  {1}: line says {2}, disk has {3}' -f $m.Name, $m.Target, $m.Expected, $m.Actual)
+        }
     }
     Write-Host ''
 }

@@ -4,15 +4,17 @@
     python 00_admin/fetch.py        (run from the vault folder)
 
 Needs nothing but Python 3. One row per asset in ITEMS: name, url, shelf.
-To add an asset later, add a row; to drop one, delete the row. Anything whose
-download needs a browser instead of a URL goes in MANUAL and is printed, never
-fetched.
+To add an asset later, add a row; to drop one, delete the row. A row may also
+name the folder to unpack into ("into"), for an archive that has no single top
+folder of its own; without it the archive's own top folder is kept. Anything
+whose download needs a browser instead of a URL goes in MANUAL and is printed,
+never fetched.
 
-Re-running is cheap: each archive's own top folder is read from the web before
-anything is downloaded, and if that folder is already in the shelf the item is
-skipped (delete the folder to fetch it again). Zips keep their own top folder
-and are unpacked as-is; anything that will not fit that test is fetched again,
-which costs bandwidth and nothing else.
+Re-running is cheap: the folder an item unpacks to - its own "into" name, or
+else the archive's top folder read from the web before anything is downloaded -
+is checked against the shelf, and if it is already there the item is skipped
+(delete the folder to fetch it again). Each set keeps a folder of its own, so a
+shelf never fills with loose files that a later addition could hide among.
 """
 
 import sys
@@ -25,6 +27,10 @@ ITEMS = [
         "name": "Inter 4.1",
         "url": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
         "shelf": "10_fonts/sans",
+        # this release unpacks flat - web/, extras/ and five files at its root -
+        # so it gets a folder of its own, or a new font dropped in sans/ could
+        # hide among its files
+        "into": "Inter-4.1",
     },
     {
         "name": "JetBrains Mono 2.304",
@@ -141,34 +147,44 @@ def download(url, dest):
     sys.stdout.write("\r  downloaded %s\n" % human(got))
 
 
-def extract(zip_path, shelf):
-    """Unpack into the shelf, keeping the archive's own top folder."""
+def extract(zip_path, shelf, into=None):
+    """Unpack into the shelf, or into one folder of it, keeping the archive's own top folder."""
     with zipfile.ZipFile(zip_path) as archive:
+        base = shelf / into if into else shelf
+        base.mkdir(parents=True, exist_ok=True)
         shelf_root = shelf.resolve()
         kept = 0
         for member in archive.infolist():
             if "__MACOSX" in member.filename:
                 continue
-            if not str((shelf / member.filename).resolve()).startswith(str(shelf_root)):
+            if not str((base / member.filename).resolve()).startswith(str(shelf_root)):
                 continue  # refuses anything trying to escape the shelf
-            archive.extract(member, shelf)
+            archive.extract(member, base)
             kept += 1
     return kept
 
 
 def install(item, root, inbox):
     shelf = root / item["shelf"]
-    top = top_folder(item["url"])
-    if top and (shelf / top).is_dir():
-        print("- %s: already at %s" % (item["name"], (shelf / top).relative_to(root)))
-        return "skipped"
+    into = item.get("into")
+    if into:
+        where = shelf / into
+        if where.is_dir():
+            print("- %s: already at %s" % (item["name"], where.relative_to(root)))
+            return "skipped"
+    else:
+        top = top_folder(item["url"])
+        if top and (shelf / top).is_dir():
+            print("- %s: already at %s" % (item["name"], (shelf / top).relative_to(root)))
+            return "skipped"
 
-    print("- %s -> %s" % (item["name"], item["shelf"]))
+    label = item["shelf"] + ("/" + into if into else "")
+    print("- %s -> %s" % (item["name"], label))
     shelf.mkdir(parents=True, exist_ok=True)
     temp = inbox / (".fetch-" + item["shelf"].replace("/", "-") + ".zip")
     try:
         download(item["url"], temp)
-        print("  unpacked %d entries into %s" % (extract(temp, shelf), item["shelf"]))
+        print("  unpacked %d entries into %s" % (extract(temp, shelf, into), label))
         return "kept"
     except Exception as err:
         print("  FAILED: %s" % err)
