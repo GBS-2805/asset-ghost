@@ -56,7 +56,39 @@ ITEMS = [
         "url": "https://github.com/shorepine/kenney/archive/refs/heads/main.zip",
         "shelf": "50_blender/libraries/models",
     },
+    # the rest of GRAB-LIST that is one click and has a licence file
+    {
+        # licence file is present but non-standard: read it before filing
+        "name": "SuperTinyIcons",
+        "url": "https://github.com/edent/SuperTinyIcons/archive/refs/heads/master.zip",
+        "shelf": "20_vector/logos",
+    },
+    {
+        "name": "Simple Icons",
+        "url": "https://github.com/simple-icons/simple-icons/archive/refs/heads/develop.zip",
+        "shelf": "20_vector/logos",
+    },
+    {
+        "name": "PSD sticker mockup",
+        "url": "https://github.com/dennisreimers/sticker-mockup-freebie/archive/refs/heads/master.zip",
+        "shelf": "40_raster/mockups",
+    },
+    {
+        "name": "PAROL6 robot arm",
+        "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/archive/refs/heads/main.zip",
+        "shelf": "60_cad/step-library",
+    },
+    {
+        "name": "Gridfinity extended",
+        "url": "https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip",
+        "shelf": "60_cad/step-library",
+    },
 ]
+
+# Marked one-click in GRAB-LIST, left out here because no licence file exists in
+# the repo root, so rule 2 bars them: LuwuDynamics/xgoduck_hardware,
+# NatGrayYes/TVA-Tempad (also a licensed-IP prop), nidorx/matcaps, and
+# Rakurri/rakurri-brush-set-for-blender.
 
 # picker pages, not files - no stable URL to fetch
 MANUAL = [
