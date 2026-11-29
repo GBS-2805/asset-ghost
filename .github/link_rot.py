@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Link-rot watchdog for the vault's two link lists.
+"""Link-rot watchdog for the vault's link lists.
 
-Reads 00_admin/SOURCES.md and 00_admin/GRAB-LIST.md, checks every http(s) URL in
-them, and puts the result on ONE GitHub issue:
+Reads 00_admin/SOURCES.md, 00_admin/GRAB-LIST.md and 00_admin/FIRST-TEN.md,
+checks every http(s) URL in them, and puts the result on ONE GitHub issue:
 
   * dead         - 404/410, or no answer twice in a row
   * unverifiable - 401/403/429/5xx/timeout: a bot wall or a bad day, not proof of death
@@ -26,7 +26,11 @@ import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
-LISTS = ("00_admin/SOURCES.md", "00_admin/GRAB-LIST.md")
+LISTS = (
+    "00_admin/SOURCES.md",
+    "00_admin/GRAB-LIST.md",
+    "00_admin/FIRST-TEN.md",
+)
 
 # GRAB-LIST's "HUGE" starts at 1 GB, so anything at or above that giving a
 # one-click ZIP is flagged. Reported in GB (1024-based) to match the list's sizes.
@@ -68,7 +72,7 @@ class Link:
 
 
 def read_links():
-    """Every distinct URL in the two lists, in the order the lists mention them."""
+    """Every distinct URL in the lists, in the order the lists mention them."""
     links, seen = [], set()
     for path in LISTS:
         with open(path, encoding="utf-8") as fh:
@@ -232,13 +236,14 @@ def render(links, dead, wobbly, huge, walled):
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     marker = (f"<!-- link-rot dead={len(dead)} wobbly={len(wobbly)} "
               f"huge={len(huge)} walled={walled} checked={len(links)} -->")
+    where = ", ".join(f"`{path}`" for path in LISTS)
     out = [
         marker,
-        f"Checked **{len(links)} links** in `00_admin/SOURCES.md` and "
-        f"`00_admin/GRAB-LIST.md` on **{stamp}** — {len(dead)} dead, "
-        f"{len(wobbly)} unverifiable, {len(huge)} grown past the HUGE mark.",
+        f"Checked **{len(links)} links** in {where} on **{stamp}** — "
+        f"{len(dead)} dead, {len(wobbly)} unverifiable, "
+        f"{len(huge)} grown past the HUGE mark.",
         "",
-        "_Nothing in either list was changed. This issue is the to-do list; the "
+        "_Nothing in those lists was changed. This issue is the to-do list; the "
         "lists stay the catalogue._",
         "",
     ]
@@ -256,7 +261,7 @@ def render(links, dead, wobbly, huge, walled):
         for repo, kb, where in huge:
             spots = ", ".join(f"`{l.path}:{l.line}`" for l in where)
             out.append(f"| [{repo}](https://github.com/{repo}) | {gb(kb)} | {spots} |")
-        out += ["", "`GRAB-LIST.md` says ⚠ HUGE = browse the folder tree and take the "
+        out += ["", "The ⚠ HUGE rule: browse the folder tree and take the "
                 "files you need, never Download ZIP. Either take one folder by hand, or "
                 "change that row's mark from **⬇ one-click** to **⚠ HUGE**.", ""]
 
