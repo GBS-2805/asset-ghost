@@ -123,24 +123,27 @@ if (-not (Test-Path $ledgerPath)) {
     $skipped  = $parsed.Skipped
     $struck   = $parsed.Struck
 
+    # What a line points at, or $null when it points at the shelf folder itself -
+    # a name like "10_fonts/sans/" covers every folder under the shelf, including
+    # whatever is added next, so it says nothing about what it holds.
     function Resolve-Target {
         param([string]$Name, [string]$Path)
         $n = ($Name -split ' \(')[0]
         $n = ($n -split ' from ')[0].Trim().TrimEnd('/')
-        if ($n -match '^\d\d_[^/]+/') { return $n }                        # the name already carries its path
-        if ($n) { return "$Path/$n" }
-        return $Path
+        if ($n -match '^\d\d_[^/]+/') { $t = $n }                         # the name already carries its path
+        elseif ($n) { $t = "$Path/$n" }
+        else { $t = $Path }
+        if (Test-SameOrUnder $Path $t) { return $null }
+        return $t
     }
 
-    # A name that is a shelf folder (10_fonts/sans/) resolves to the shelf itself
-    # and would cover every folder under it, hiding whatever is added next. Those
-    # lines cover nothing and are reported instead.
+    # lines that resolve to nothing are collected and reported, never matched
     $broad = @()
     $rows  = @()
     foreach ($l in $lines) {
         $t = Resolve-Target $l.Name $l.Path
-        if (Test-SameOrUnder $l.Path $t) {
-            $broad += [pscustomobject]@{ Name = $l.Name; Target = $t; From = 'LICENSES.md' }
+        if (-not $t) {
+            $broad += [pscustomobject]@{ Name = $l.Name; Target = $l.Path; From = 'LICENSES.md' }
             continue
         }
         $hit = @($script:diskFolders | Where-Object { Test-SameOrUnder $_ $t }).Count -gt 0
@@ -157,8 +160,8 @@ if (-not (Test-Path $ledgerPath)) {
     $queuedRows = @()
     foreach ($q in $queued) {
         $t = Resolve-Target $q.Name $q.Path
-        if (Test-SameOrUnder $q.Path $t) {
-            $broad += [pscustomobject]@{ Name = $q.Name; Target = $t; From = 'LAPTOP-QUEUE.md' }
+        if (-not $t) {
+            $broad += [pscustomobject]@{ Name = $q.Name; Target = $q.Path; From = 'LAPTOP-QUEUE.md' }
             continue
         }
         $hit = @($script:diskFolders | Where-Object { Test-SameOrUnder $_ $t }).Count -gt 0
@@ -189,7 +192,7 @@ if (-not (Test-Path $ledgerPath)) {
     if ($skipped) { $head += ", $skipped example" }
     if ($struck)  { $head += ", $struck struck out" }
     if ($counted = @($rows | Where-Object { $null -ne $_.Expected }).Count) { $head += ", $counted with a file count" }
-    if ($queued.Count) { $head += ", $($queued.Count) still queued in LAPTOP-QUEUE.md" }
+    if ($queuedRows.Count) { $head += ", $($queuedRows.Count) still queued in LAPTOP-QUEUE.md" }
     Write-Host $head
     if (-not $unlogged.Count -and -not $unmatched.Count -and -not $miscounts.Count -and -not $broad.Count) {
         Write-Host '  every folder on disk has a line, and every line has files.' -ForegroundColor Green
