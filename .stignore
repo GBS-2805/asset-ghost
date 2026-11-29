@@ -1,4 +1,13 @@
-// Syncthing: copy the folder, minus the junk.
+// Syncthing — one set of rules for both machines.
+//
+// This file is NOT in its own ignore list any more, on purpose: one copy of the
+// rules, synced, so the desktop and the laptop cannot drift apart. The catch is
+// that both machines can now write to it — edit it on ONE machine, let it land,
+// then edit the other. Two machines saving it at once gives you a
+// .sync-conflict copy and two different sets of rules until you pick one.
+//
+// A rule that starts ignoring files already on a machine never deletes them; it
+// only stops them syncing, and they come back if you drop the rule.
 //
 // There is no repository in this folder — it is plain files, laid out like the
 // vault. The .git line is only a safety net in case you ever put a clone here;
@@ -9,7 +18,6 @@
 .github
 .stversions
 .stfolder
-.stignore
 
 .DS_Store
 Thumbs.db

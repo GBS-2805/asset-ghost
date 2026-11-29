@@ -1,0 +1,20 @@
+# Hosts that answer GitHub's runners with 403/429 — bot walls, not dead links.
+#
+# The watchdog checks these links too, but stops listing them week after week:
+# they are counted in the issue as "N more answered with a bot wall" instead of
+# taking a row each. A 404 or a dead domain on one of these hosts is still
+# reported — this file only hides "cannot tell from here", never a death.
+#
+# Edit this on GitHub, not in the vault folder: the watchdog runs on the repo's
+# copy, and .github is excluded from the sync.
+#
+# One host per line. An entry covers its subdomains (si.edu covers
+# collections.si.edu and 3d.si.edu). '#' starts a comment. Add a host only after
+# you opened the page in a browser and it worked.
+
+figma.com       # Community and plugin pages wall the runner
+blenderkit.com
+mockupworld.co
+pexels.com
+pixabay.com
+si.edu          # www, collections. and 3d. all wall the runner
