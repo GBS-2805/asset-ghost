@@ -214,6 +214,14 @@ const GROUP_META = {
   diylist:  "DIY & side-projects",
 };
 
+// Grants that live in the repo's own text (a README, or a LICENSING.md that
+// GitHub does not treat as a licence file), so the API reports "no license".
+// Keyed by full_name; the value is what the pill shows. Add a row when a
+// GRAB-LIST entry sends you to one of these, and read that text before filing.
+const KNOWN_LICENCES = {
+  "LuwuDynamics/xgoduck_hardware": "CC BY-NC-SA 4.0 (LICENSING.md)",
+};
+
 const CATEGORIES = [
   {group:"catlist", label:"🔢 Fonts / 10_fonts",   q:"topic:font stars:>300", subs:[
     ["Monospace",  "topic:font topic:monospace stars:>50"],
@@ -524,11 +532,13 @@ function render(repos, append){
       <div class="meta">
         ${r.stargazers_count ? `<span class="pill star">★ ${r.stargazers_count.toLocaleString()}</span>` : ""}
         ${r.language ? `<span class="pill">${esc(r.language)}</span>` : ""}
-        ${r.license && r.license.spdx_id && r.license.spdx_id !== "NOASSERTION"
-          ? `<span class="pill lic">⚖ ${esc(r.license.spdx_id)}</span>`
-          : r.license && r.license.spdx_id === "NOASSERTION"
-            ? `<span class="pill none-lic" title="A licence file exists but GitHub could not classify it — open it and read the terms">⚖ licence unclassified</span>`
-            : `<span class="pill none-lic">⚖ no license</span>`}
+        ${KNOWN_LICENCES[r.full_name]
+          ? `<span class="pill lic" title="Licence is in the repo's own text, not a licence file GitHub recognises — read it before filing">⚖ ${esc(KNOWN_LICENCES[r.full_name])}</span>`
+          : r.license && r.license.spdx_id && r.license.spdx_id !== "NOASSERTION"
+            ? `<span class="pill lic">⚖ ${esc(r.license.spdx_id)}</span>`
+            : r.license && r.license.spdx_id === "NOASSERTION"
+              ? `<span class="pill none-lic" title="A licence file exists but GitHub could not classify it — open it and read the terms">⚖ licence unclassified</span>`
+              : `<span class="pill none-lic">⚖ no license</span>`}
       </div>
     </div>`).join("");
   if(append) grid.insertAdjacentHTML("beforeend", html); else grid.innerHTML = html;
@@ -584,7 +594,8 @@ async function load(){
     state.total = total;
     shelfMeta.textContent = total.toLocaleString() + " in pool";
     const filtered = liconly.checked
-      ? items.filter(r => r.license && r.license.spdx_id && r.license.spdx_id !== "NOASSERTION")
+      ? items.filter(r => KNOWN_LICENCES[r.full_name] ||
+          (r.license && r.license.spdx_id && r.license.spdx_id !== "NOASSERTION"))
       : items;
     if(!append && !filtered.length && items.length) showEmpty();
     else render(filtered, append);
