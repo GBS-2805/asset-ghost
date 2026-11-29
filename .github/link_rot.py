@@ -24,6 +24,7 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from urllib.parse import urlparse
 
 LISTS = ("00_admin/SOURCES.md", "00_admin/GRAB-LIST.md")
 
@@ -35,6 +36,11 @@ TIMEOUT = 25
 UA = "asset-vault-link-rot/1.0 (+https://github.com/GBS-2805/asset-ghost)"
 DEFAULT_REPO = "GBS-2805/asset-ghost"
 LABEL = "link-rot"
+
+# Hosts that answer GitHub's runners with 403/429 (bot walls). Listed once in
+# this file instead of every week in the issue. A dead link on one of these
+# hosts is still reported: this only hides "cannot tell from here".
+WALLS_FILE = ".github/link-rot-walls.txt"
 
 URL_RE = re.compile(r"https?://[^\s<>()\[\]`\"']+")
 GH_RE = re.compile(r"^https?://(?:www\.)?github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)")
@@ -165,6 +171,30 @@ def gb(kb):
     return f"{kb / 1024 / 1024:.1f} GB"
 
 
+def load_walls():
+    """Hosts from WALLS_FILE; an entry also covers its subdomains."""
+    try:
+        with open(WALLS_FILE, encoding="utf-8") as fh:
+            lines = fh.readlines()
+    except FileNotFoundError:
+        return set()
+    walls = set()
+    for line in lines:
+        host = line.split("#", 1)[0].strip().lower()
+        if host.startswith("www."):
+            host = host[4:]
+        if host:
+            walls.add(host)
+    return walls
+
+
+def is_wall(url, walls):
+    host = (urlparse(url).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return any(host == wall or host.endswith("." + wall) for wall in walls)
+
+
 def check():
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
     links = read_links()
@@ -183,6 +213,10 @@ def check():
             dead.append((link, str(status)))
         print(f"  [{n}/{len(links)}] {status} {link.url}", flush=True)
 
+    walls = load_walls()
+    walled = [w for w in wobbly if is_wall(w[0].url, walls)]
+    wobbly = [w for w in wobbly if not is_wall(w[0].url, walls)]
+
     sizes = repo_sizes(links, token)
     huge = []
     for repo, kb in sorted(sizes.items(), key=lambda kv: -kv[1]):
@@ -191,13 +225,13 @@ def check():
         where = [l for l in links if l.oneclick and repo_of(l.url) == repo]
         huge.append((repo, kb, where))
 
-    return links, dead, wobbly, huge
+    return links, dead, wobbly, huge, len(walled)
 
 
-def render(links, dead, wobbly, huge):
+def render(links, dead, wobbly, huge, walled):
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     marker = (f"<!-- link-rot dead={len(dead)} wobbly={len(wobbly)} "
-              f"huge={len(huge)} checked={len(links)} -->")
+              f"huge={len(huge)} walled={walled} checked={len(links)} -->")
     out = [
         marker,
         f"Checked **{len(links)} links** in `00_admin/SOURCES.md` and "
@@ -234,6 +268,11 @@ def render(links, dead, wobbly, huge):
         out += ["", "Bot walls, rate limits and a bad day look like this. Open them in "
                 "a browser before touching the list; these do not hold the issue open "
                 "on their own.", ""]
+
+    if walled:
+        out += [f"_{walled} more answered with a bot wall (403/429). They are in "
+                f"`{WALLS_FILE}`, so the watchdog does not list them again; delete a "
+                f"host there if you want it back in the report._", ""]
 
     out += ["---",
             "Run by `.github/workflows/link-rot.yml`, Mondays. By hand: "
@@ -322,8 +361,8 @@ def publish(body, dead, wobbly, huge, token):
 def main():
     dry = "--dry-run" in sys.argv[1:]
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
-    links, dead, wobbly, huge = check()
-    body = render(links, dead, wobbly, huge)
+    links, dead, wobbly, huge, walled = check()
+    body = render(links, dead, wobbly, huge, walled)
     print("\n" + body, flush=True)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
