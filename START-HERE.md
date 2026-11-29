@@ -2,6 +2,8 @@
 
 This is the idiot-proof version. The serious docs (README.md, 00_admin/) can wait until this feels natural.
 
+**Ten files to start with:** [`00_admin/FIRST-TEN.md`](00_admin/FIRST-TEN.md) — one sitting, and the folder already works.
+
 ## The whole system in 20 seconds
 
 > One folder. When you download something for design work, the keepers go here instead of `Downloads/`.
@@ -65,7 +67,7 @@ Skipped a month? No disaster — the inbox just has 40 files. One long coffee, t
 ## Rules of thumb (only 3)
 
 - 🏷️ **No license = not kept.** (Check the download page for "free" / CC0 — 10 seconds.)
-- 📛 **Name for future-you:** `source-name_whatitis.ext`. Too lazy? Fine — the folder already says a lot.
+- 📛 **Name for future-you:** `source-name_variant_license.ext` (e.g. `blush_outline-woman_cc0.svg`). Too lazy? Fine — the folder already says a lot.
 - 🚫 **`80_private/` is never published**, and nothing carries it off your machines automatically — it has two deliberate copies of its own (see `80_private/README.md`).
 
 ## What this folder does NOT do (so nobody's disappointed)
