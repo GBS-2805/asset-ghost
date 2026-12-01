@@ -6,6 +6,8 @@
     python 00_admin/fetch.py --only Lucide   fetch a subset, by name, comma list
     python 00_admin/fetch.py --queue         on the laptop: queue ledger lines
     python 00_admin/fetch.py --serial        one at a time, with a progress bar
+    python 00_admin/fetch.py fonts           one shelf: fonts, vector, ui, raster, blender, cad, poster
+    python 00_admin/fetch.py --list          what each shelf holds, fetchable and by hand
 
 Needs nothing but Python 3. One row per asset in ITEMS: name, url, shelf,
 licence, version. To add an asset later, add a row; to drop one, delete the
@@ -320,6 +322,10 @@ def main():
                         help="append ledger lines to LAPTOP-QUEUE.md instead of LICENSES.md (for the laptop)")
     parser.add_argument("--serial", action="store_true",
                         help="download one at a time, with progress bars")
+    parser.add_argument("shelves", nargs="*",
+                        help="one or more shelves to fetch: fonts, vector, ui, raster, blender, cad, poster")
+    parser.add_argument("--list", action="store_true",
+                        help="show what each shelf holds, then exit")
     args = parser.parse_args()
 
     root = Path.cwd()
@@ -328,7 +334,35 @@ def main():
         print("Run me from the vault folder - the one holding 01_inbox/ and 10_fonts/.")
         return 2
 
+    ALIASES = {"fonts": "10_fonts", "vector": "20_vector", "ui": "30_ui",
+               "raster": "40_raster", "blender": "50_blender", "cad": "60_cad",
+               "poster": "70_poster"}
+    SHELVES = list(ALIASES.values())
+    shelves = [ALIASES.get(w.lower(), w.lower()) for w in args.shelves]
+    bad = [w for w in args.shelves if ALIASES.get(w.lower(), w.lower()) not in SHELVES]
+    if bad:
+        print("No shelf called: %s (shelves: %s)" % (", ".join(bad), ", ".join(ALIASES)))
+        return 2
+
+    manual_items = [i for i in MANUAL if any(i["shelf"].startswith(sh) for sh in shelves)] if shelves else MANUAL
+    if args.list:
+        for num in SHELVES:
+            f = [i["name"] for i in ITEMS if i["shelf"].startswith(num)]
+            m = [i["name"] for i in MANUAL if i["shelf"].startswith(num)]
+            print("%-10s %d fetchable %s| %d by hand %s" % (
+                num, len(f), ("(" + ", ".join(f) + ") ").ljust(46)[:46] + "| " if f else "".ljust(48) + "| ",
+                len(m), ("(" + ", ".join(m) + ")") if m else ""))
+        return 0
+
     items = ITEMS
+    if shelves:
+        items = [i for i in ITEMS if any(i["shelf"].startswith(sh) for sh in shelves)]
+        if not items:
+            missing = ", ".join(shelves)
+            if manual_items:
+                print("Nothing fetchable in %s - these are picked by hand:\n" % missing)
+            else:
+                print("Nothing fetchable in %s - poster templates start from your own work, not a download." % missing)
     if args.only:
         wanted = [w.strip().lower() for w in args.only.split(",")]
         items = [i for i in ITEMS if any(w in i["name"].lower() for w in wanted)]
@@ -338,7 +372,8 @@ def main():
         if not items:
             return 2
 
-    print("Fetching %d assets into the vault.\n" % len(items))
+    if items:
+        print("Fetching %d assets into the vault.\n" % len(items))
     if args.dry_run:
         for item in items:
             install(item, root, inbox, dry=True)
@@ -368,14 +403,14 @@ def main():
 
     print("\nBy hand - picker pages, no direct file URL:")
     today = datetime.date.today().isoformat()
-    for item in MANUAL:
+    for item in manual_items:
         lic = item.get("license", "<read the licence first>")
         print("  %s -> %s\n    %s" % (item["name"], item["shelf"], item["url"]))
         print("    ready ledger line: - <name as filed>/ (N files) — %s/ — <download url> — %s — <version> — %s"
               % (item["shelf"], lic, today))
-    if not args.dry_run:
-        print("\nManual downloads still get their lines by hand - the script only logs what it fetches itself.")
-    return 1 if not args.dry_run and failed else 0
+    if not args.dry_run and failed:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
