@@ -168,6 +168,25 @@ MANUAL = [
     {"name": "The Free Mockup tag shelf", "shelf": "40_raster/mockups",
      "url": "https://www.free-mockup.com/mockups/category/tag-mockups/",
      "license": "site licence: mostly personal + commercial, confirm per mockup with the author (their own creations are free commercial)"},
+    # effects, textures and streetwear shops, picked by user Dec 1 2026 (9 screenshots)
+    {"name": "Pixel Buddha distortion paper print effect", "shelf": "40_raster/effects",
+     "url": "https://pixelbuddha.net/text-effect/distortion-paper-print-effect",
+     "license": "licence on each product page, not seen yet"},
+    {"name": "Design Syndrome (textures, doodles, graphics, gradients)", "shelf": "40_raster/textures",
+     "url": "https://designsyndrome.gumroad.com/",
+     "license": "Gumroad page states no licence; confirm with creator before commercial use. Freebies also on designsyndrome.com/collections/freebies"},
+    {"name": "zuli (halftone, dither, analog, CRT, paper, ink-bleed, mockup kits)", "shelf": "40_raster/textures",
+     "url": "https://zuli.gumroad.com/",
+     "license": "Gumroad page states no licence; confirm with creator before commercial use. $0 sample packs verified (halftone sample = 10 textures)"},
+    {"name": "Alexandre Lallemand (free 4K mockups + heatmap/wood/plaster textures)", "shelf": "40_raster/mockups",
+     "url": "https://alexandrelallemand.gumroad.com/",
+     "license": "Gumroad page states no licence; confirm with creator before commercial use"},
+    {"name": "Ziehefzie Studio (mockup bundles, street posters, laptop stickers)", "shelf": "40_raster/mockups",
+     "url": "https://ziehefzie.gumroad.com/",
+     "license": "Gumroad page states no licence; confirm with creator before commercial use"},
+    {"name": "3uddes (streetwear mockups: tank, mesh shorts, oversized tee, hoodie)", "shelf": "40_raster/mockups",
+     "url": "https://3uddes.gumroad.com/",
+     "license": "Gumroad page states no licence; confirm with creator before commercial use"},
 ]
 
 CHUNK = 1 << 20  # 1 MiB
