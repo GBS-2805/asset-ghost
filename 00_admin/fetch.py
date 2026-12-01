@@ -158,6 +158,16 @@ MANUAL = [
      "license": "CC0 1.0"},
     {"name": "PAROL6 robot arm, STL folder", "shelf": "60_cad/step-library",
      "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/tree/main/STL"},
+    # mockup shelves, picked by user Dec 1 2026 - grab the PSDs by hand in the browser
+    {"name": "Mockups-Design sticker & tape mockups", "shelf": "40_raster/mockups",
+     "url": "https://mockups-design.com/stickers/",
+     "license": "free personal + commercial (site licence page)"},
+    {"name": "Good Mockups hang-tag shelf", "shelf": "40_raster/mockups",
+     "url": "https://goodmockups.com/category/tag-mockup/",
+     "license": "free personal + commercial (stated per mockup)"},
+    {"name": "The Free Mockup tag shelf", "shelf": "40_raster/mockups",
+     "url": "https://www.free-mockup.com/mockups/category/tag-mockups/",
+     "license": "free PSD, check per mockup"},
 ]
 
 CHUNK = 1 << 20  # 1 MiB
