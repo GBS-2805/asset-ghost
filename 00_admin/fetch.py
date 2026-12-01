@@ -167,7 +167,7 @@ MANUAL = [
      "license": "free personal + commercial (stated per mockup)"},
     {"name": "The Free Mockup tag shelf", "shelf": "40_raster/mockups",
      "url": "https://www.free-mockup.com/mockups/category/tag-mockups/",
-     "license": "free PSD, check per mockup"},
+     "license": "site licence: mostly personal + commercial, confirm per mockup with the author (their own creations are free commercial)"},
 ]
 
 CHUNK = 1 << 20  # 1 MiB
