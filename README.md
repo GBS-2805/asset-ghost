@@ -1,6 +1,6 @@
 # ASSET VAULT 🛒 → [**Open the live asset store**](https://gbs-2805.github.io/asset-ghost/)
 
-> Live GitHub-mining store with sidebar categories → [tools/store.html](https://gbs-2805.github.io/asset-ghost/tools/store.html) (the .html file also works locally by double-clicking it)
+> Live GitHub-mining store with sidebar categories → [tools/store.html](https://gbs-2805.github.io/asset-ghost/tools/store.html) (the .html file also works locally by double-clicking it — favorites then live in that browser only; the shared `tools/favorites.json` backup auto-loads from the live page)
 
 Single source of truth for design assets across four apps:
 **Figma** (app/web UI) · **Illustrator** (vector/posters) · **Plasticity** (personal CAD) · **Blender** (3D illustration).

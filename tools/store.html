@@ -774,6 +774,7 @@ buildButtons();
 updateFavCount();
 (async () => {
   try{
+    if(location.protocol === "file:") return; // a browser blocks fetch() from a double-clicked file, so locally favorites stay in that browser only
     const res = await fetch("favorites.json");
     if(res.ok){
       const added = mergeFavs(await res.json());

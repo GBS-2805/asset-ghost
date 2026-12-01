@@ -1,0 +1,8 @@
+# Never publish the private shelf.
+80_private/
+
+# Sync artifacts and OS cruft, in case a repository is ever made inside the vault.
+.stversions/
+.stfolder/
+.DS_Store
+Thumbs.db
