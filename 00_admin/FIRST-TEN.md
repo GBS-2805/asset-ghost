@@ -1,6 +1,6 @@
 # 🥇 FIRST TEN — the downloads that make this a vault
 
-> **One command instead of ten clicks:** `python 00_admin/fetch.py`, run from the vault folder — it fetches 1, 2, 3, 5, 6, 7 and 10 into their shelves, prints 4, 8 and 9 as manual, and carries the licensed one-click extras from `GRAB-LIST.md`.
+> **One command instead of ten clicks:** `python 00_admin/fetch.py`, run from the vault folder — it fetches 1, 2, 3, 5, 6, 7 and 10 into their shelves, prints 4, 8 and 9 as manual, and carries the licensed one-click extras from `GRAB-LIST.md`, and appends each fetched set's ledger line to `LICENSES.md` itself (`--queue` on the laptop queues the lines in `LAPTOP-QUEUE.md` instead; `--dry-run` previews, `--serial` fetches one at a time with progress bars).
 >
 > Appendix to the [store page](https://gbs-2805.github.io/asset-ghost/). [`GRAB-LIST.md`](GRAB-LIST.md) has about forty things in it; these ten come first, in this order, in one sitting. After the tenth is filed, the folder works — every shelf has something in it and you have run the download → name → log → file loop ten times.
 

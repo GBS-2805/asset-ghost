@@ -13,7 +13,7 @@ vault edited from both machines.
 ## How it works
 
 1. On the laptop, after filing an asset, add its line below **Waiting** — the same
-   six fields as the ledger (`name — path — source — license — version — date`).
+   six fields as the ledger (`name — path — source — license — version — date`). `fetch.py --queue` appends the lines for the sets it fetches on its own.
 2. Next time you are at the desktop, paste each line into `00_admin/LICENSES.md`
    under its `---` rule, then delete it from this file.
 3. Empty queue means the ledger is current.

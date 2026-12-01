@@ -15,7 +15,7 @@ One line per asset. No licence line = the file does not belong in the vault.
 
 ## Rules
 
-- **One machine writes this file.** Append lines on the desktop. On the laptop, put the lines in `00_admin/LAPTOP-QUEUE.md` instead and move them here the next time you are at the desktop — the laptop reads this file fine, it just does not write it. This is the one file in the vault edited from both sides, which makes it the likeliest `.sync-conflict`, and a conflict here loses a line rather than a file.
+- **One machine writes this file.** Append lines on the desktop. (`fetch.py --queue` follows the same rule: on the laptop it writes the queue, not the ledger). On the laptop, put the lines in `00_admin/LAPTOP-QUEUE.md` instead and move them here the next time you are at the desktop — the laptop reads this file fine, it just does not write it. This is the one file in the vault edited from both sides, which makes it the likeliest `.sync-conflict`, and a conflict here loses a line rather than a file.
 - One line per file. A set is one line only where every file in it shares the licence; otherwise one line per folder, licence stated once with the file count.
 - **Pin the version.** Copy it from the download URL (`…/releases/download/1.75.0/…`), the foundry's release notes, or the family name. The source URL says where a file came from; only the version says *which* one — and a set that updates its glyphs, weights or terms is a different asset with the same name.
 - Own work is logged too: source `own work`, licence as you grant it (`own work — personal, all rights reserved`).
@@ -24,7 +24,8 @@ One line per asset. No licence line = the file does not belong in the vault.
 
 ## Keeping it honest
 
-This file is the record. Nothing generates from it, and the one thing that
+This file is the record. `00_admin/fetch.py` appends one line per set it
+fetches (`--queue` on the laptop queues the line instead), and the one thing that
 checks it is `00_admin/shelf-audit.ps1`: each run compares these lines with the
 folders on disk and names a folder with no line, a line with nothing on disk,
 and a line whose stated file count no longer matches. So the counts are checked
