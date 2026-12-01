@@ -40,6 +40,7 @@ import zipfile
 from pathlib import Path
 
 ITEMS = [
+    # ---- 10_fonts ----
     {
         "name": "Inter 4.1",
         "url": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
@@ -68,6 +69,7 @@ ITEMS = [
         "license": "SIL OFL 1.1",
         "version": "n/a, branch main",
     },
+    # ---- 20_vector ----
     {
         "name": "Lucide icons 1.75.0",
         "url": "https://github.com/lucide-icons/lucide/releases/download/1.75.0/lucide-icons-1.75.0.zip",
@@ -83,21 +85,6 @@ ITEMS = [
         "version": "n/a, branch main",
     },
     {
-        "name": "Carbon Design Kit",
-        "url": "https://github.com/carbon-design-system/carbon-design-kit/archive/refs/heads/master.zip",
-        "shelf": "30_ui/exports",
-        "license": "Apache-2.0",
-        "version": "n/a, branch master",
-    },
-    {
-        "name": "Kenney assets",
-        "url": "https://github.com/shorepine/kenney/archive/refs/heads/main.zip",
-        "shelf": "50_blender/libraries/models",
-        "license": "CC0 1.0, stated in its README",
-        "version": "n/a, branch main",
-    },
-    # the rest of GRAB-LIST that is one click and has a licence file
-    {
         "name": "SuperTinyIcons",
         "url": "https://github.com/edent/SuperTinyIcons/archive/refs/heads/master.zip",
         "shelf": "20_vector/logos",
@@ -111,6 +98,15 @@ ITEMS = [
         "license": "CC0 1.0 copyright with brand trademarks excluded, see DISCLAIMER.md",
         "version": "n/a, branch develop",
     },
+    # ---- 30_ui ----
+    {
+        "name": "Carbon Design Kit",
+        "url": "https://github.com/carbon-design-system/carbon-design-kit/archive/refs/heads/master.zip",
+        "shelf": "30_ui/exports",
+        "license": "Apache-2.0",
+        "version": "n/a, branch master",
+    },
+    # ---- 40_raster ----
     {
         "name": "PSD sticker mockup",
         "url": "https://github.com/dennisreimers/sticker-mockup-freebie/archive/refs/heads/master.zip",
@@ -118,6 +114,15 @@ ITEMS = [
         "license": "GraphicBurger royalty-free freebie, no redistribution; the repo's MIT covers only the repo",
         "version": "n/a, branch master",
     },
+    # ---- 50_blender ----
+    {
+        "name": "Kenney assets",
+        "url": "https://github.com/shorepine/kenney/archive/refs/heads/main.zip",
+        "shelf": "50_blender/libraries/models",
+        "license": "CC0 1.0, stated in its README",
+        "version": "n/a, branch main",
+    },
+    # ---- 60_cad ----
     {
         "name": "Gridfinity extended",
         "url": "https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip",
